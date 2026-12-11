@@ -1,670 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#100d20" />
-  <meta name="description" content="A little birthday universe made for Sumit." />
-  <title>Happy Birthday, Sumit ✦</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
-    :root {
-      --ink: #f8f3ff;
-      --muted: #b9afca;
-      --bg: #100d20;
-      --panel: rgba(255,255,255,.075);
-      --line: rgba(255,255,255,.13);
-      --pink: #ff9fc8;
-      --lilac: #bca7ff;
-      --gold: #ffd99b;
-      --mint: #a5eedc;
-      --shadow: 0 24px 70px rgba(0,0,0,.38);
-      --serif: 'Playfair Display', Georgia, serif;
-      --sans: 'DM Sans', system-ui, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 14% 12%, rgba(120,85,180,.22), transparent 35%),
-        radial-gradient(ellipse at 86% 26%, rgba(255,127,181,.11), transparent 32%),
-        radial-gradient(ellipse at 50% 82%, rgba(94,117,180,.13), transparent 38%),
-        var(--bg);
-      font-family: var(--sans);
-      overflow-x: hidden;
-    }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
-      opacity: .23;
-      background-image: radial-gradient(1px 1px at 20% 30%, #fff 99%, transparent), radial-gradient(1px 1px at 70% 20%, #fff 99%, transparent), radial-gradient(1.5px 1.5px at 40% 75%, #fff 99%, transparent), radial-gradient(1px 1px at 87% 68%, #fff 99%, transparent);
-      background-size: 180px 180px, 240px 240px, 280px 280px, 210px 210px;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .wrap { width: min(1160px, calc(100% - 42px)); margin: 0 auto; }
-    .topbar { position: absolute; top: 0; left: 0; width: 100%; z-index: 10; padding: 24px 0; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; letter-spacing: .18em; font-size: .75rem; font-weight: 700; }
-    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.32); border-radius: 10px; color: var(--gold); transform: rotate(-9deg); box-shadow: 0 0 25px rgba(255,217,155,.16); }
-    .nav-links { display: flex; gap: 26px; color: #d0c7df; font-size: .83rem; }
-    .nav-links a { transition: color .2s ease; }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-date { color: var(--muted); font-size: .76rem; letter-spacing: .08em; }
-
-    .hero { min-height: 780px; display: flex; align-items: center; position: relative; padding: 130px 0 92px; isolation: isolate; }
-    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 50px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; }
-    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
-    h1 { margin: 22px 0 20px; font: 700 clamp(3.6rem, 8.2vw, 7.1rem)/.94 var(--serif); letter-spacing: -.055em; }
-    h1 .name { display: block; background: linear-gradient(110deg, #fff6e8 4%, #ffb6d6 42%, #c8b8ff 88%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 12px 26px rgba(193,151,255,.15)); }
-    .hero-copy { max-width: 520px; color: #c9bfd8; font-size: 1.02rem; line-height: 1.85; }
-    .hero-copy strong { color: #fff; font-weight: 600; }
-    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
-    .btn { border: 1px solid transparent; border-radius: 999px; padding: 13px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; font-size: .86rem; font-weight: 700; }
-    .btn:hover { transform: translateY(-3px); }
-    .btn-primary { color: #25152a; background: linear-gradient(120deg, #ffdca3, #ffabd0 58%, #c7b7ff); box-shadow: 0 12px 35px rgba(255,166,205,.22); }
-    .btn-primary:hover { box-shadow: 0 17px 40px rgba(255,166,205,.32); }
-    .btn-ghost { color: var(--ink); border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.045); backdrop-filter: blur(12px); }
-    .btn-ghost:hover { background: rgba(255,255,255,.1); }
-    .small-note { margin-top: 24px; color: #91879f; font-size: .75rem; }
-
-    .hero-art { min-height: 490px; position: relative; perspective: 1000px; }
-    .orb { position: absolute; width: 310px; height: 310px; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), rgba(255,196,218,.8) 12%, rgba(174,145,255,.62) 38%, rgba(94,69,145,.12) 68%, transparent 72%); filter: blur(.3px); box-shadow: inset -22px -26px 55px rgba(31,14,61,.28), 0 0 110px rgba(194,151,255,.21); animation: float 7s ease-in-out infinite; }
-    .orbit { position: absolute; width: 430px; height: 170px; border: 1px solid rgba(255,220,190,.43); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-23deg); box-shadow: 0 0 24px rgba(255,200,215,.08); }
-    .orbit.two { width: 480px; height: 220px; transform: translate(-50%,-50%) rotate(54deg); border-color: rgba(190,172,255,.32); }
-    .hero-polaroid { position: absolute; width: 190px; padding: 10px 10px 17px; background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(238,228,247,.9)); border-radius: 7px; box-shadow: 0 26px 70px rgba(0,0,0,.36); color: #43344c; transform-style: preserve-3d; }
-    .hero-polaroid .fake-photo { height: 190px; display: grid; place-items: center; background: linear-gradient(145deg, #d4b9d9, #f7c4d2 52%, #a7a2d6); color: rgba(255,255,255,.9); font-size: 3.1rem; overflow: hidden; }
-    .hero-polaroid p { margin: 11px 2px 0; font: 600 .93rem var(--serif); text-align: center; }
-    .polaroid-a { top: 56px; left: 6%; transform: rotate(-11deg) translateZ(35px); }
-    .polaroid-b { right: 5%; bottom: 45px; transform: rotate(9deg) translateZ(75px); }
-    .polaroid-b .fake-photo { background: linear-gradient(145deg,#f1d0a9,#e99fb9 48%,#9286c5); }
-    .spark { position: absolute; color: var(--gold); text-shadow: 0 0 22px currentColor; animation: twinkle 3s ease-in-out infinite; }
-    .spark.s1 { top: 12%; right: 20%; font-size: 2rem; }
-    .spark.s2 { bottom: 15%; left: 10%; font-size: 1.3rem; animation-delay: 1s; }
-    .spark.s3 { top: 27%; left: 5%; color: var(--pink); animation-delay: 1.7s; }
-    .scroll-cue { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: #877f98; letter-spacing: .18em; text-transform: uppercase; font-size: .63rem; display: flex; align-items: center; gap: 10px; }
-    .scroll-cue::after { content: "↓"; color: var(--gold); font-size: 1rem; }
-
-    section { padding: 105px 0; position: relative; }
-    .section-head { max-width: 680px; margin-bottom: 38px; }
-    .section-kicker { color: var(--pink); font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
-    h2 { margin: 13px 0 14px; font: 600 clamp(2.35rem, 5vw, 4rem)/1.04 var(--serif); letter-spacing: -.04em; }
-    .section-intro { margin: 0; color: var(--muted); line-height: 1.8; max-width: 620px; }
-    .gallery-section { background: linear-gradient(180deg, rgba(255,255,255,.018), rgba(255,255,255,.045), rgba(255,255,255,.012)); border-top: 1px solid rgba(255,255,255,.07); border-bottom: 1px solid rgba(255,255,255,.07); }
-    .gallery-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 30px 0 18px; }
-    .gallery-help { color: #a59ab5; font-size: .77rem; display: flex; align-items: center; gap: 8px; }
-    .gallery-help span { color: var(--gold); }
-    .upload-actions { display: flex; gap: 9px; flex-wrap: wrap; }
-    .mini-btn { border: 1px solid rgba(255,255,255,.17); color: #eee7f8; background: rgba(255,255,255,.06); padding: 10px 14px; border-radius: 999px; cursor: pointer; font-size: .78rem; transition: .2s ease; }
-    .mini-btn:hover { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.3); transform: translateY(-2px); }
-    #photoInput { display: none; }
-    .photo-stage { position: relative; min-height: 500px; border: 1px dashed rgba(255,255,255,.19); border-radius: 27px; background: radial-gradient(ellipse at 50% 45%, rgba(182,148,255,.10), transparent 65%), rgba(255,255,255,.025); overflow: hidden; box-shadow: inset 0 0 55px rgba(0,0,0,.13); transition: border-color .2s ease, background .2s ease; }
-    .photo-stage.drag-over { border-color: var(--gold); background-color: rgba(255,217,155,.06); }
-    .photo-stage::before, .photo-stage::after { content: "✦"; position: absolute; color: rgba(255,217,155,.5); font-size: 20px; pointer-events: none; }
-    .photo-stage::before { top: 19px; left: 22px; }
-    .photo-stage::after { right: 24px; bottom: 16px; }
-    .photo-frame { position: absolute; width: clamp(132px, 20vw, 205px); height: clamp(180px, 23vw, 225px); padding: 9px 9px 31px; background: linear-gradient(145deg,#fffdf9,#e8e1ed); border-radius: 5px; box-shadow: 0 17px 35px rgba(0,0,0,.34), 0 2px 5px rgba(255,255,255,.3) inset; color: #4a3c52; cursor: grab; user-select: none; touch-action: none; transform: translateX(-50%) rotate(var(--rot, 0deg)); transition: box-shadow .2s ease; }
-    .photo-frame:hover { z-index: 20 !important; box-shadow: 0 25px 45px rgba(0,0,0,.42); }
-    .photo-frame:active { cursor: grabbing; }
-    .photo-frame.dragging { z-index: 40 !important; box-shadow: 0 32px 60px rgba(0,0,0,.52); transition: none; }
-    .frame-photo { width: 100%; height: 100%; background: linear-gradient(140deg,#d6b5df,#f0b6c9 55%,#8b87c4); display: grid; place-items: center; overflow: hidden; position: relative; }
-    .frame-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(150deg,rgba(255,255,255,.2),transparent 38%,rgba(31,20,53,.18)); pointer-events: none; }
-    .frame-photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-    .placeholder-mark { color: rgba(255,255,255,.9); font: 700 2.7rem var(--serif); text-shadow: 0 4px 18px rgba(56,25,69,.25); }
-    .frame-caption { position: absolute; bottom: 8px; left: 10px; right: 10px; text-align: center; color: #65546c; font: 600 .76rem var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .frame-remove { position: absolute; top: -9px; right: -9px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: #35243e; color: #fff; cursor: pointer; display: none; box-shadow: 0 5px 14px rgba(0,0,0,.3); z-index: 2; }
-    .photo-frame:hover .frame-remove { display: block; }
-    .empty-hint { position: absolute; inset: auto 15px 17px; text-align: center; color: rgba(224,215,238,.65); font-size: .7rem; pointer-events: none; }
-    .gallery-foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 14px; color: #91879f; font-size: .72rem; }
-
-    .letter-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 65px; align-items: center; }
-    .letter-side { position: relative; min-height: 400px; display: grid; place-items: center; perspective: 900px; }
-    .letter-orb { width: 270px; height: 270px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff5dc, #ffb6d1 25%, #9d8cdc 64%, #342557 80%); box-shadow: 0 0 90px rgba(191,151,255,.2), inset -20px -25px 50px rgba(32,18,60,.35); animation: float 8s ease-in-out infinite; }
-    .letter-sticker { position: absolute; background: rgba(255,255,255,.9); color: #42344b; padding: 15px 19px; box-shadow: 0 17px 34px rgba(0,0,0,.3); font: 600 1rem var(--serif); transform: rotate(-9deg) translateZ(40px); border-radius: 4px; }
-    .letter-sticker small { display: block; margin-top: 5px; text-align: right; font: 600 .6rem var(--sans); letter-spacing: .15em; color: #987e9e; text-transform: uppercase; }
-    .letter-card { border: 1px solid rgba(255,255,255,.14); border-radius: 26px; padding: clamp(27px, 4vw, 48px); background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.035)); box-shadow: var(--shadow); backdrop-filter: blur(18px); position: relative; overflow: hidden; }
-    .letter-card::before { content: "“"; position: absolute; right: 24px; top: -42px; font: 12rem var(--serif); color: rgba(255,255,255,.055); }
-    .letter-card .to { color: var(--gold); font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-    .letter-card h3 { margin: 14px 0 20px; font: 600 2rem var(--serif); }
-    .letter-card p { color: #c9bfd8; line-height: 1.9; margin: 0 0 15px; font-size: .94rem; }
-    .letter-card .signoff { color: #fff0d8; font: italic 1.15rem var(--serif); margin-top: 25px; }
-
-    .cake-section { text-align: center; overflow: hidden; background: radial-gradient(ellipse at 50% 62%, rgba(180,143,255,.14), transparent 49%); }
-    .cake-section .section-head { margin: 0 auto 25px; }
-    .cake-scene { min-height: 410px; display: grid; place-items: center; position: relative; perspective: 900px; }
-    .cake-glow { position: absolute; width: 360px; height: 140px; bottom: 58px; border-radius: 50%; background: rgba(207,154,255,.25); filter: blur(45px); }
-    .cake { position: relative; width: 280px; height: 250px; transform-style: preserve-3d; transform: rotateX(5deg); filter: drop-shadow(0 35px 22px rgba(0,0,0,.28)); }
-    .cake-top { position: absolute; left: 17px; top: 80px; width: 246px; height: 66px; border-radius: 50%; background: linear-gradient(135deg,#fff1dc,#ffb9d1 62%,#d69bd3); border: 2px solid rgba(255,255,255,.65); z-index: 4; }
-    .cake-body { position: absolute; left: 17px; top: 110px; width: 246px; height: 106px; background: linear-gradient(90deg,#bd82bd,#f5b2ce 40%,#bf7ab0); border-radius: 0 0 23px 23px; z-index: 3; box-shadow: inset -15px 0 25px rgba(71,28,89,.17), inset 12px 0 20px rgba(255,255,255,.16); }
-    .cake-body::before { content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 24px; background: linear-gradient(90deg,#fff0df,#ffd4dc 55%,#f3b1d2); border-radius: 50%; }
-    .icing-drip { position: absolute; top: 120px; height: 26px; width: 21px; background: #ffe4df; border-radius: 0 0 14px 14px; z-index: 5; }
-    .drip1 { left: 48px; height: 33px; } .drip2 { left: 91px; height: 22px; } .drip3 { left: 145px; height: 35px; } .drip4 { left: 205px; height: 26px; }
-    .cake-plate { position: absolute; width: 285px; height: 32px; left: -2px; bottom: 17px; border-radius: 50%; background: linear-gradient(180deg,#fff0dc,#b99bcf 70%,#7f6c9e); box-shadow: 0 12px 20px rgba(0,0,0,.25); z-index: 2; }
-    .berry { position: absolute; z-index: 7; top: 86px; width: 15px; height: 15px; border-radius: 50% 50% 45% 45%; background: radial-gradient(circle at 35% 25%,#ffe3e7,#d84b79 55%,#7e255a); box-shadow: 0 3px 5px rgba(70,20,60,.22); }
-    .berry.b1 { left: 70px; } .berry.b2 { left: 132px; top: 78px; } .berry.b3 { right: 63px; top: 90px; }
-    .candle { position: absolute; z-index: 8; width: 11px; height: 53px; top: 29px; background: repeating-linear-gradient(135deg,#fff 0 6px,#f39dbd 6px 11px); border-radius: 4px; cursor: pointer; }
-    .candle::after { content: ""; position: absolute; width: 2px; height: 9px; background: #393045; bottom: -7px; left: 5px; }
-    .c1 { left: 79px; } .c2 { left: 133px; top: 21px; } .c3 { right: 78px; }
-    .flame { position: absolute; top: -22px; left: 1px; width: 9px; height: 17px; border-radius: 50% 50% 50% 0; transform: rotate(45deg); background: radial-gradient(circle at 65% 70%,#fff9cf 0 20%,#ffd15e 45%,#ff7b5f 75%); box-shadow: 0 0 15px 5px rgba(255,183,91,.48); animation: flicker .6s ease-in-out infinite alternate; transform-origin: bottom center; }
-    .flame.off { display: none; }
-    .cake-controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
-    .cake-note { margin-top: 19px; color: #a99eb8; font-size: .78rem; }
-    .wish-line { color: #ffe4b8; font: italic 1.25rem var(--serif); margin-top: 26px; }
-    #confetti { position: fixed; inset: 0; z-index: 100; pointer-events: none; width: 100%; height: 100%; }
-    footer { padding: 35px 0 45px; border-top: 1px solid rgba(255,255,255,.08); text-align: center; color: #8f859d; font-size: .72rem; letter-spacing: .06em; }
-    footer strong { color: #e8d4f4; font-weight: 600; }
-    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 25px); opacity: 0; pointer-events: none; z-index: 120; padding: 12px 18px; border-radius: 999px; background: rgba(31,23,46,.93); color: #fff4df; border: 1px solid rgba(255,255,255,.15); box-shadow: 0 15px 40px rgba(0,0,0,.35); font-size: .8rem; transition: .3s ease; backdrop-filter: blur(12px); white-space: nowrap; }
-    .toast.show { opacity: 1; transform: translate(-50%,0); }
-    @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-15px) rotate(2deg); } }
-    @keyframes twinkle { 0%,100% { opacity: .45; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(18deg); } }
-    @keyframes flicker { from { transform: rotate(43deg) scale(.92); } to { transform: rotate(48deg) scale(1.08); } }
-    @media (max-width: 850px) {
-      .hero { min-height: auto; padding: 130px 0 90px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 8px; }
-      .hero-art { min-height: 410px; max-width: 600px; width: 100%; margin: 0 auto; }
-      .hero-copy { max-width: 650px; }
-      .letter-layout { grid-template-columns: 1fr; gap: 20px; }
-      .letter-side { min-height: 290px; }
-      .letter-orb { width: 210px; height: 210px; }
-    }
-    @media (max-width: 560px) {
-      .wrap { width: min(100% - 30px, 1160px); }
-      .topbar { padding: 18px 0; }
-      .nav-links { display: none; }
-      .nav-date { font-size: .65rem; }
-      .hero { padding: 115px 0 70px; }
-      h1 { font-size: clamp(3.45rem, 17vw, 5.2rem); }
-      .hero-copy { font-size: .91rem; }
-      .hero-art { min-height: 330px; margin-top: 15px; }
-      .orb { width: 220px; height: 220px; }
-      .orbit { width: 300px; height: 120px; }
-      .orbit.two { width: 330px; height: 150px; }
-      .hero-polaroid { width: 140px; padding: 7px 7px 12px; }
-      .hero-polaroid .fake-photo { height: 130px; }
-      .hero-polaroid p { font-size: .75rem; }
-      .polaroid-a { top: 30px; left: 0; }
-      .polaroid-b { right: 0; bottom: 20px; }
-      .scroll-cue { bottom: 18px; }
-      section { padding: 75px 0; }
-      .photo-stage { border-radius: 18px; }
-      .photo-frame { width: clamp(128px, 39vw, 165px); height: clamp(174px, 51vw, 195px); }
-      .frame-remove { display: block; }
-      .gallery-help { line-height: 1.5; }
-      .letter-card { border-radius: 20px; }
-      .letter-card h3 { font-size: 1.7rem; }
-      .cake { transform: scale(.86) rotateX(5deg); }
-      .cake-scene { min-height: 350px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<meta name="description" content="A little birthday universe made for Sumit.">
+<title>Happy Birthday, Sumit ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f8f3ff;--muted:#b9afca;--bg:#100d20;--pink:#ff9fc8;--lilac:#bca7ff;--gold:#ffd99b;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 14% 12%,#7855b83b,transparent 35%),radial-gradient(ellipse at 86% 26%,#ff7fb11c,transparent 32%),#100d20;font-family:var(--sans);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(1px 1px at 20% 30%,#fff 99%,transparent),radial-gradient(1px 1px at 70% 20%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 40% 75%,#fff 99%,transparent);background-size:180px 180px,240px 240px,280px 280px;z-index:-1}
+a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1050px,calc(100% - 34px));margin:auto}
+.topbar{padding:22px 0}.nav{display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-size:.75rem;font-weight:700;letter-spacing:.18em}.brand-mark{color:var(--gold);margin-right:9px}.nav-links{display:flex;gap:22px;color:#d0c7df;font-size:.84rem}.nav-links a:hover{color:var(--gold)}
+.hero{min-height:690px;display:flex;align-items:center;padding:70px 0 90px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px}.eyebrow,.kicker{color:var(--gold);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}.eyebrow:before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px}
+h1{font:800 clamp(3.7rem,9vw,7rem)/.94 var(--serif);letter-spacing:-.055em;margin:22px 0}h1 span{display:block;background:linear-gradient(110deg,#fff6e8,#ffb6d6 48%,#c8b8ff);background-clip:text;color:transparent}
+.hero-copy{max-width:550px;color:#c9bfd8;line-height:1.85}.hero-copy strong{color:white}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{border:1px solid transparent;border-radius:999px;padding:13px 20px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;font-size:.86rem;font-weight:700;transition:transform .25s,box-shadow .25s,background .25s}.btn:hover{transform:translateY(-3px)}
+.primary{color:#25152a;background:linear-gradient(120deg,#ffdca3,#ffabd0 58%,#c7b7ff);box-shadow:0 12px 35px #ffa6cd38}.ghost{color:var(--ink);border-color:#ffffff38;background:#ffffff0c}.ghost:hover{background:#ffffff1a}
+.small-note{margin-top:24px;color:#91879f;font-size:.75rem}
+.hero-art{height:420px;position:relative;display:grid;place-items:center}.orb{width:270px;height:270px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#ffc4da 15%,#ae91ff9e 42%,transparent 72%);box-shadow:0 0 100px #c297ff38;animation:float 7s ease-in-out infinite}.orbit{position:absolute;width:390px;height:150px;border:1px solid #ffdcbe70;border-radius:50%;transform:rotate(-23deg)}.orbit.two{width:420px;height:190px;transform:rotate(54deg);border-color:#beacff55}
+.hero-polaroid{position:absolute;width:145px;padding:8px 8px 14px;background:#f5edf5;color:#49394e;box-shadow:0 20px 50px #0008;transform:rotate(-10deg);top:35px;left:2%}.hero-polaroid:last-of-type{top:auto;left:auto;right:2%;bottom:25px;transform:rotate(9deg)}.fake-photo{height:135px;background:linear-gradient(145deg,#d4b9d9,#f7c4d2 52%,#a7a2d6);display:grid;place-items:center;font-size:2.6rem}.hero-polaroid p{text-align:center;font:600 .78rem var(--serif);margin:9px 0 0}
+section.content{padding:88px 0}.section-head{max-width:680px;margin-bottom:34px}.section-head h2{font:600 clamp(2.5rem,6vw,4rem)/1.05 var(--serif);letter-spacing:-.04em;margin:13px 0}.section-intro{color:var(--muted);line-height:1.8;margin:0}
+.gallery-section{background:linear-gradient(180deg,#ffffff05,#ffffff0b,#ffffff03);border-block:1px solid #ffffff12}.gallery-toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:25px 0 18px;color:#a99eb8;font-size:.78rem}
+.photo-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;padding:18px 8px 25px}
+.photo-frame{border:0;position:relative;width:min(100%,235px);justify-self:center;padding:9px 9px 38px;background:linear-gradient(145deg,#fffdf9,#e8e1ed);border-radius:5px;box-shadow:0 17px 35px #0006;color:#4a3c52;cursor:pointer;transform:rotate(var(--rot,0deg));transition:transform .42s cubic-bezier(.2,.8,.2,1),box-shadow .35s;appearance:none}
+.photo-frame:nth-child(3n){--rot:2.5deg}.photo-frame:nth-child(3n + 1){--rot:-3deg}.photo-frame:nth-child(3n + 2){--rot:1deg}
+.photo-frame:hover{transform:translateY(-7px) rotate(0) scale(1.035);box-shadow:0 27px 50px #0008;z-index:2}.photo-frame:active{transform:scale(.97)}
+.frame-photo{aspect-ratio:1/1.08;overflow:hidden;background:linear-gradient(140deg,#d6b5df,#f0b6c9 55%,#8b87c4)}.frame-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.photo-frame:hover img{transform:scale(1.045)}.frame-caption{position:absolute;bottom:10px;left:10px;right:10px;text-align:center;font:600 .78rem var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gallery-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;color:#91879f;font-size:.72rem}
+.letter-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:center}.letter-side{min-height:340px;display:grid;place-items:center;position:relative}.letter-orb{width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff5dc,#ffb6d1 25%,#9d8cdc 64%,#342557 80%);box-shadow:0 0 90px #bf97ff33;animation:float 8s ease-in-out infinite}.letter-sticker{position:absolute;background:#ffffffe8;color:#42344b;padding:14px 18px;box-shadow:0 17px 34px #0005;font:600 1rem var(--serif);transform:rotate(-9deg)}.letter-sticker small{display:block;text-align:right;margin-top:5px;font:600 .6rem var(--sans);letter-spacing:.15em;color:#987e9e;text-transform:uppercase}
+.letter-card{border:1px solid #ffffff24;border-radius:26px;padding:clamp(26px,4vw,46px);background:linear-gradient(145deg,#ffffff1a,#ffffff09);box-shadow:0 24px 70px #0006;position:relative}.letter-card .to{color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.letter-card h3{font:600 2rem var(--serif);margin:14px 0 20px}.letter-card p{color:#c9bfd8;line-height:1.9;margin:0 0 15px;font-size:.94rem}.signoff{color:#fff0d8;font:italic 1.15rem var(--serif);margin-top:25px}
+footer{padding:35px 0 45px;border-top:1px solid #ffffff14;text-align:center;color:#8f859d;font-size:.72rem;letter-spacing:.06em}footer strong{color:#e8d4f4}
+.photo-lightbox{position:fixed;inset:0;z-index:220;background:#0a0714e8;backdrop-filter:blur(18px);display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.photo-lightbox.open{opacity:1;visibility:visible}
+.lightbox-card{width:min(88vw,520px);max-height:88vh;padding:14px 14px 22px;background:#f7f0f5;color:#49394e;box-shadow:0 35px 100px #0009;transform:perspective(1100px) rotateY(-78deg) scale(.72);opacity:0;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.photo-lightbox.open .lightbox-card{transform:perspective(1100px) rotateY(0) scale(1);opacity:1}.lightbox-card img{width:100%;max-height:72vh;object-fit:contain;display:block;background:#e8dfeb}.lightbox-card p{text-align:center;font:600 1.1rem var(--serif);margin:14px 4px 0}
+.close-btn{position:absolute;top:20px;right:20px;width:44px;height:44px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:white;font-size:1.7rem;cursor:pointer;z-index:5}
+.birthday-room{position:fixed;inset:0;z-index:180;display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#3d245f,#17102c 48%,#090713);text-align:center;align-items:center;justify-content:center;padding:25px 14px}.birthday-room.active{display:flex}
+#fireworksCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.balloon-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.balloon{position:absolute;bottom:-150px;width:48px;height:62px;border-radius:50% 50% 46% 46%;opacity:.9;animation:balloonRise var(--duration,8s) linear forwards}.balloon:before{content:"";position:absolute;left:50%;bottom:-15px;width:1px;height:26px;background:#ffffff80}.balloon:after{content:"";position:absolute;left:11px;top:10px;width:10px;height:20px;border-radius:50%;background:#ffffff55;transform:rotate(25deg)}
+@keyframes balloonRise{to{transform:translate3d(var(--drift,20px),-120vh,0) rotate(12deg);opacity:.12}}
+.room-intro,.cake-reveal{position:relative;z-index:3;color:white;transition:opacity .8s,transform .8s}.room-intro h2,.cake-reveal h2{font:700 clamp(2.6rem,8vw,5.2rem)/1 var(--serif);margin:18px 0;color:#fff0dc}.room-intro p{color:#d8cbe8}.room-intro.hide{opacity:0;transform:translateY(-25px);position:absolute;pointer-events:none}
+.cake-reveal{opacity:0;transform:translateY(35px) scale(.92);pointer-events:none;width:min(100%,700px)}.cake-reveal.show{opacity:1;transform:none;pointer-events:auto}
+.cake-scene{min-height:300px;display:grid;place-items:center;position:relative;perspective:900px}.cake-glow{position:absolute;width:330px;height:120px;bottom:35px;border-radius:50%;background:#cf9aff40;filter:blur(45px)}
+.cake{position:relative;width:280px;height:250px;transform-style:preserve-3d;transform:rotateX(5deg) scale(.88);filter:drop-shadow(0 35px 22px #0005)}
+.cake-top{position:absolute;left:17px;top:80px;width:246px;height:66px;border-radius:50%;background:linear-gradient(135deg,#fff1dc,#ffb9d1 62%,#d69bd3);border:2px solid #ffffffa6;z-index:4}
+.cake-body{position:absolute;left:17px;top:110px;width:246px;height:106px;background:linear-gradient(90deg,#bd82bd,#f5b2ce 40%,#bf7ab0);border-radius:0 0 23px 23px;z-index:3;box-shadow:inset -15px 0 25px #471c592b,inset 12px 0 20px #ffffff29}.cake-body:before{content:"";position:absolute;top:-1px;left:0;width:100%;height:24px;background:linear-gradient(90deg,#fff0df,#ffd4dc 55%,#f3b1d2);border-radius:50%}
+.icing-drip{position:absolute;top:120px;height:26px;width:21px;background:#ffe4df;border-radius:0 0 14px 14px;z-index:5}.drip1{left:48px;height:33px}.drip2{left:91px;height:22px}.drip3{left:145px;height:35px}.drip4{left:205px;height:26px}
+.cake-plate{position:absolute;width:285px;height:32px;left:-2px;bottom:17px;border-radius:50%;background:linear-gradient(180deg,#fff0dc,#b99bcf 70%,#7f6c9e);box-shadow:0 12px 20px #0004;z-index:2}
+.berry{position:absolute;z-index:7;top:86px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffe3e7,#d84b79 55%,#7e255a)}.b1{left:70px}.b2{left:132px;top:78px}.b3{right:63px;top:90px}
+.candle{position:absolute;z-index:8;width:11px;height:53px;top:29px;background:repeating-linear-gradient(135deg,#fff 0 6px,#f39dbd 6px 11px);border-radius:4px}.c1{left:79px}.c2{left:133px;top:21px}.c3{right:78px}
+.flame{position:absolute;top:-22px;left:1px;width:9px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(45deg);background:radial-gradient(circle at 65% 70%,#fff9cf 0 20%,#ffd15e 45%,#ff7b5f 75%);box-shadow:0 0 15px 5px #ffb75b7a;animation:flicker .6s infinite alternate;transform-origin:bottom center}.flame.off{display:none}
+@keyframes flicker{from{transform:rotate(43deg) scale(.92)}to{transform:rotate(48deg) scale(1.08)}}
+.cake-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.cake-note{margin:16px 0 0;color:#c8bbd7;font-size:.85rem}.wish-line{color:#ffe4b8;font:italic 1.2rem var(--serif);margin-top:18px}
+.cake-controls button:disabled{opacity:.35;cursor:not-allowed}.cake-cut{animation:cutCake 1s ease forwards}@keyframes cutCake{to{transform:rotateX(5deg) scale(.88) translateY(8px);filter:brightness(1.2)}}
+.cake-smoke{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffffff9c;filter:blur(4px);animation:smokeUp 1.5s ease-out forwards;pointer-events:none}@keyframes smokeUp{to{transform:translateY(-65px) scale(4);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-15px) rotate(2deg)}}
+@media(max-width:760px){.hero-grid,.letter-layout{grid-template-columns:1fr}.hero{padding:65px 0}.hero-art{height:340px}.hero-polaroid{width:125px}.fake-photo{height:112px}.nav-links{display:none}.photo-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.photo-frame{padding:7px 7px 34px}.frame-caption{font-size:.7rem}.letter-side{min-height:260px}.letter-orb{width:200px;height:200px}.cake-scene{min-height:265px}.cake{transform:scale(.76)}.cake-cut{animation:cutCakeSmall 1s ease forwards}@keyframes cutCakeSmall{to{transform:scale(.76) translateY(8px);filter:brightness(1.2)}}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <canvas id="confetti" aria-hidden="true"></canvas>
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="#top"><span class="brand-mark">✦</span><span>THE SUMIT EDITION</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#memories">Memories</a><a href="#note">A little note</a><a href="#cake">Make a wish</a>
-      </nav>
-      <div class="nav-date">11 · 12 · 2026</div>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">A little universe, just for you</div>
-          <h1>Happy<br />Birthday,<span class="name">Sumit.</span></h1>
-          <p class="hero-copy">Today gets its own little spotlight. Here's to <strong>more laughter, unexpected wins, new memories</strong> and a year that treats you ridiculously well. You deserve a day as brilliant as you are.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#memories">Explore your memories <span>↗</span></a>
-            <a class="btn btn-ghost" href="#cake">There's cake inside <span>✦</span></a>
-          </div>
-          <div class="small-note">Made with good vibes, a little nostalgia, and zero boring birthday templates.</div>
-        </div>
-        <div class="hero-art" aria-label="Floating birthday photo cards">
-          <div class="orb"></div><div class="orbit"></div><div class="orbit two"></div>
-          <div class="hero-polaroid polaroid-a"><div class="fake-photo">✧</div><p>main character energy</p></div>
-          <div class="hero-polaroid polaroid-b"><div class="fake-photo">☼</div><p>another year, more stories</p></div>
-          <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✳</span>
-        </div>
-      </div>
-      <div class="scroll-cue">Scroll to celebrate</div>
-    </section>
-
-    <section class="gallery-section" id="memories">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-kicker">The photo dump, but make it art</div>
-          <h2>A wall of <em>you.</em></h2>
-          <p class="section-intro">Every good birthday deserves a photo wall. Add your favourite pictures of Sumit, then drag the frames around until the whole thing feels right. No photo together? No problem. This one's all about him.</p>
-        </div>
-        <div class="gallery-toolbar">
-          <div class="gallery-help"><span>✦</span> Add photos, then grab any frame to move it around.</div>
-          <div class="upload-actions">
-            <button class="mini-btn" id="addPhotosBtn" type="button">＋ Add his photos</button>
-            <button class="mini-btn" id="resetLayoutBtn" type="button">↺ Reset layout</button>
-            <button class="mini-btn" id="clearPhotosBtn" type="button">Clear photos</button>
-            <input id="photoInput" type="file" accept="image/*" multiple />
-          </div>
-        </div>
-        <div class="photo-stage" id="photoStage" aria-label="Movable photo frames. Drag with your finger or mouse.">
-          <div class="empty-hint" id="emptyHint">Your photo wall starts here — tap “Add his photos” or drop pictures into this space.</div>
-        </div>
-        <div class="gallery-foot"><span id="photoCount">19 photos included</span><span>19 pictures included in the website — they travel with the link.</span></div>
-      </div>
-    </section>
-
-    <section id="note">
-      <div class="wrap letter-layout">
-        <div class="letter-side"><div class="letter-orb"></div><div class="letter-sticker">For the birthday boy ✦<small>open when smiling</small></div></div>
-        <article class="letter-card">
-          <div class="to">A small birthday note</div>
-          <h3>Dear Sumit,</h3>
-          <p>It's funny how school friendships happen. One day you're just in the same place, in the same classroom, doing the usual school-day things — and somewhere along the way, someone becomes a familiar part of the story.</p>
-          <p>We may not remember exactly which class it all started in, but that's okay. The best part isn't the date or the details; it's that we've crossed paths, shared a few chapters, and got another reason to celebrate you today.</p>
-          <p>I hope this new year brings you good people, unforgettable moments, big opportunities, and plenty of reasons to laugh until your stomach hurts. Keep being yourself, keep chasing what makes you happy, and never let the good things feel ordinary.</p>
-          <p>Have an amazing birthday, bro. Here's to a year full of wins — the loud ones, the quiet ones, and all the little ones in between.</p>
-          <div class="signoff">Stay awesome. Happy birthday! ♡</div>
-        </article>
-      </div>
-    </section>
-
-    <section class="cake-section" id="cake">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-kicker">One last thing...</div>
-          <h2>Make a wish, Sumit.</h2>
-          <p class="section-intro">Three candles. One birthday wish. Tap a flame to put it out, or let the button do the honours.</p>
-        </div>
-        <div class="cake-scene">
-          <div class="cake-glow"></div>
-          <div class="cake" aria-label="A pink birthday cake with three candles">
-            <div class="cake-top"></div><div class="cake-body"></div>
-            <div class="icing-drip drip1"></div><div class="icing-drip drip2"></div><div class="icing-drip drip3"></div><div class="icing-drip drip4"></div>
-            <div class="berry b1"></div><div class="berry b2"></div><div class="berry b3"></div>
-            <div class="candle c1" role="button" tabindex="0" aria-label="Toggle candle one"><div class="flame"></div></div>
-            <div class="candle c2" role="button" tabindex="0" aria-label="Toggle candle two"><div class="flame"></div></div>
-            <div class="candle c3" role="button" tabindex="0" aria-label="Toggle candle three"><div class="flame"></div></div>
-            <div class="cake-plate"></div>
-          </div>
-        </div>
-        <div class="cake-controls">
-          <button class="btn btn-primary" id="blowBtn" type="button">✦ Blow out the candles</button>
-          <button class="btn btn-ghost" id="relightBtn" type="button">Relight them</button>
-        </div>
-        <div class="cake-note" id="cakeNote">Close your eyes. Think of something good. Ready?</div>
-        <div class="wish-line">May this year be your best plot twist yet.</div>
-      </div>
-    </section>
-  </main>
-
-  <footer><div class="wrap">A little birthday corner made for <strong>Sumit</strong> · 11 December 2026 <br /><span style="display:inline-block;margin-top:8px">Made with ♡ and a suspicious amount of cake.</span></div></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    const BUNDLED_SUMIT_PHOTOS = [{"id": "birthday-01", "name": "Sumit · 01", "caption": "the birthday boy", "src": "photos/sumit-01.jpg"}, {"id": "birthday-02", "name": "Sumit · 02", "caption": "main character energy", "src": "photos/sumit-02.jpg"}, {"id": "birthday-03", "name": "Sumit · 03", "caption": "a classic portrait", "src": "photos/sumit-03.jpg"}, {"id": "birthday-04", "name": "Sumit · 04", "caption": "good times by the water", "src": "photos/sumit-04.jpg"}, {"id": "birthday-05", "name": "Sumit · 05", "caption": "the candid collection", "src": "photos/sumit-05.jpg"}, {"id": "birthday-06", "name": "Sumit · 06", "caption": "effortlessly cool", "src": "photos/sumit-06.jpg"}, {"id": "birthday-07", "name": "Sumit · 07", "caption": "a little throwback", "src": "photos/sumit-07.jpg"}, {"id": "birthday-08", "name": "Sumit · 08", "caption": "lights, camera, Sumit", "src": "photos/sumit-08.jpg"}, {"id": "birthday-09", "name": "Sumit · 09", "caption": "moments worth keeping", "src": "photos/sumit-09.jpg"}, {"id": "birthday-10", "name": "Sumit · 10", "caption": "golden hour memories", "src": "photos/sumit-10.jpg"}, {"id": "birthday-11", "name": "Sumit · 11", "caption": "the casual side", "src": "photos/sumit-11.jpg"}, {"id": "birthday-12", "name": "Sumit · 12", "caption": "no bad angles", "src": "photos/sumit-12.jpg"}, {"id": "birthday-13", "name": "Sumit · 13", "caption": "just being iconic", "src": "photos/sumit-13.jpg"}, {"id": "birthday-14", "name": "Sumit · 14", "caption": "the formal era", "src": "photos/sumit-14.jpg"}, {"id": "birthday-15", "name": "Sumit · 15", "caption": "school-day legend", "src": "photos/sumit-15.jpg"}, {"id": "birthday-16", "name": "Sumit · 16", "caption": "a quiet moment", "src": "photos/sumit-16.jpg"}, {"id": "birthday-17", "name": "Sumit · 17", "caption": "black & white mood", "src": "photos/sumit-17.jpg"}, {"id": "birthday-18", "name": "Sumit · 18", "caption": "the signature look", "src": "photos/sumit-18.jpg"}, {"id": "birthday-19", "name": "Sumit · 19", "caption": "one for the memories", "src": "photos/sumit-19.jpg"}];
-    (() => {
-      'use strict';
-      const stage = document.getElementById('photoStage');
-      const input = document.getElementById('photoInput');
-      const emptyHint = document.getElementById('emptyHint');
-      const countLabel = document.getElementById('photoCount');
-      const toast = document.getElementById('toast');
-      const DB_NAME = 'sumitBirthdayPhotos';
-      const STORE = 'photos';
-      let photos = [];
-      let activeDrag = null;
-      let toastTimer = null;
-      let db = null;
-
-      function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
-      }
-
-      function openDatabase() {
-        return new Promise((resolve, reject) => {
-          if (!('indexedDB' in window)) { reject(new Error('This browser does not support local photo storage.')); return; }
-          const request = indexedDB.open(DB_NAME, 1);
-          request.onupgradeneeded = () => {
-            const database = request.result;
-            if (!database.objectStoreNames.contains(STORE)) database.createObjectStore(STORE, { keyPath: 'id' });
-          };
-          request.onsuccess = () => { db = request.result; resolve(db); };
-          request.onerror = () => reject(request.error || new Error('Could not open photo storage.'));
-        });
-      }
-      function storePhoto(photo) {
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE, 'readwrite');
-          tx.objectStore(STORE).put(photo);
-          tx.oncomplete = resolve;
-          tx.onerror = () => reject(tx.error || new Error('Could not save a photo.'));
-        });
-      }
-      function removeStoredPhoto(id) {
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE, 'readwrite');
-          tx.objectStore(STORE).delete(id);
-          tx.oncomplete = resolve;
-          tx.onerror = () => reject(tx.error || new Error('Could not remove the photo.'));
-        });
-      }
-      function readAllPhotos() {
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE, 'readonly');
-          const request = tx.objectStore(STORE).getAll();
-          request.onsuccess = () => resolve(request.result || []);
-          request.onerror = () => reject(request.error || new Error('Could not load saved photos.'));
-        });
-      }
-      function clearStoredPhotos() {
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE, 'readwrite');
-          tx.objectStore(STORE).clear();
-          tx.oncomplete = resolve;
-          tx.onerror = () => reject(tx.error || new Error('Could not clear saved photos.'));
-        });
-      }
-
-      function getFrameSize() {
-        const width = stage.clientWidth;
-        return width <= 560 ? { w: Math.min(165, Math.max(128, width * .39)), h: Math.min(195, Math.max(174, width * .51)) } : { w: Math.min(205, Math.max(160, width * .20)), h: Math.min(225, Math.max(180, width * .23)) };
-      }
-      function layoutUnplacedFrames() {
-        const frames = [...stage.querySelectorAll('.photo-frame')];
-        const width = stage.clientWidth;
-        const size = getFrameSize();
-        const cols = width <= 560 ? 2 : width <= 850 ? 3 : 4;
-        const rows = Math.max(1, Math.ceil(frames.length / cols));
-        const rowGap = size.h + 30;
-        const neededHeight = Math.max(480, rows * rowGap + 35);
-        stage.style.height = neededHeight + 'px';
-        frames.forEach((frame, index) => {
-          if (frame.dataset.placed === 'true') return;
-          const col = index % cols;
-          const row = Math.floor(index / cols);
-          frame.dataset.x = String((col + .5) / cols);
-          frame.dataset.y = String(18 + row * rowGap);
-          frame.dataset.placed = 'true';
-          applyPosition(frame);
-        });
-        // A moved frame can extend beyond the previous height after adding more images.
-        frames.forEach(frame => {
-          const y = Number(frame.dataset.y || 0);
-          if (y + size.h + 20 > neededHeight) stage.style.height = (y + size.h + 40) + 'px';
-        });
-      }
-      function applyPosition(frame) {
-        frame.style.left = (Number(frame.dataset.x) * 100) + '%';
-        frame.style.top = Number(frame.dataset.y) + 'px';
-      }
-      function updateCount() {
-        const total = stage.querySelectorAll('.photo-frame').length;
-        countLabel.textContent = total === 0 ? '19 photos included' : `${total} ${total === 1 ? 'photo' : 'photos'} on the wall`;
-        emptyHint.hidden = total > 0;
-      }
-      function makeFrame(photo, index) {
-        const frame = document.createElement('div');
-        frame.className = 'photo-frame';
-        frame.tabIndex = 0;
-        frame.setAttribute('role', 'group');
-        frame.setAttribute('aria-label', photo.name ? `Movable photo frame: ${photo.name}` : 'Movable photo frame');
-        frame.style.setProperty('--rot', `${[-5, 3, -2, 5, -3, 2][index % 6]}deg`);
-        frame.dataset.id = photo.id;
-        frame.dataset.placed = 'false';
-
-        const picture = document.createElement('div');
-        picture.className = 'frame-photo';
-        if (photo.blob || photo.src) {
-          const img = document.createElement('img');
-          img.alt = photo.name || 'Photo of Sumit';
-          img.src = photo.blob ? URL.createObjectURL(photo.blob) : photo.src;
-          img.loading = 'lazy';
-          picture.appendChild(img);
-        } else {
-          const mark = document.createElement('span');
-          mark.className = 'placeholder-mark';
-          mark.textContent = ['S', '✦', '★', '♡'][index % 4];
-          picture.appendChild(mark);
-        }
-        const caption = document.createElement('div');
-        caption.className = 'frame-caption';
-        caption.textContent = photo.caption || (photo.name ? photo.name.replace(/\\.[^.]+$/, '').slice(0, 26) : ['the birthday boy', 'good times only', 'one for the memories', 'legend in progress'][index % 4]);
-        const remove = document.createElement('button');
-        remove.type = 'button'; remove.className = 'frame-remove'; remove.textContent = '×';
-        remove.setAttribute('aria-label', 'Remove this photo');
-        remove.addEventListener('pointerdown', event => event.stopPropagation());
-        remove.addEventListener('click', async event => {
-          event.stopPropagation();
-          frame.remove();
-          const found = photos.find(item => item.id === photo.id);
-          if (found && found.blob) {
-            try { await removeStoredPhoto(photo.id); } catch (error) { console.error(error); }
-            photos = photos.filter(item => item.id !== photo.id);
-          }
-          updateCount();
-          layoutUnplacedFrames();
-        });
-        frame.append(picture, caption, remove);
-        frame.addEventListener('pointerdown', startDrag);
-        frame.addEventListener('keydown', event => {
-          if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
-          event.preventDefault();
-          const step = event.shiftKey ? 24 : 10;
-          const size = getFrameSize();
-          let x = Number(frame.dataset.x) * stage.clientWidth;
-          let y = Number(frame.dataset.y);
-          if (event.key === 'ArrowLeft') x -= step;
-          if (event.key === 'ArrowRight') x += step;
-          if (event.key === 'ArrowUp') y -= step;
-          if (event.key === 'ArrowDown') y += step;
-          x = Math.max(size.w / 2, Math.min(stage.clientWidth - size.w / 2, x));
-          y = Math.max(5, Math.min(stage.clientHeight - size.h - 5, y));
-          frame.dataset.x = String(x / stage.clientWidth); frame.dataset.y = String(y); applyPosition(frame);
-          saveLayout();
-        });
-        stage.appendChild(frame);
-        return frame;
-      }
-      function startDrag(event) {
-        if (event.target.closest('.frame-remove')) return;
-        const frame = event.currentTarget;
-        event.preventDefault();
-        const rect = stage.getBoundingClientRect();
-        activeDrag = { frame, pointerId: event.pointerId, offsetX: event.clientX - rect.left - Number(frame.dataset.x) * stage.clientWidth, offsetY: event.clientY - rect.top - Number(frame.dataset.y) };
-        frame.classList.add('dragging');
-        frame.setPointerCapture(event.pointerId);
-        frame.addEventListener('pointermove', moveDrag);
-        frame.addEventListener('pointerup', endDrag, { once: true });
-        frame.addEventListener('pointercancel', endDrag, { once: true });
-      }
-      function moveDrag(event) {
-        if (!activeDrag || event.pointerId !== activeDrag.pointerId) return;
-        const frame = activeDrag.frame;
-        const rect = stage.getBoundingClientRect();
-        const size = getFrameSize();
-        let x = event.clientX - rect.left - activeDrag.offsetX;
-        let y = event.clientY - rect.top - activeDrag.offsetY;
-        x = Math.max(size.w / 2, Math.min(stage.clientWidth - size.w / 2, x));
-        y = Math.max(5, Math.min(stage.clientHeight - size.h - 5, y));
-        frame.dataset.x = String(x / stage.clientWidth);
-        frame.dataset.y = String(y);
-        applyPosition(frame);
-      }
-      function endDrag(event) {
-        if (!activeDrag || event.pointerId !== activeDrag.pointerId) return;
-        const frame = activeDrag.frame;
-        frame.classList.remove('dragging');
-        frame.removeEventListener('pointermove', moveDrag);
-        activeDrag = null;
-        saveLayout();
-      }
-      function saveLayout() {
-        const positions = {};
-        stage.querySelectorAll('.photo-frame').forEach(frame => positions[frame.dataset.id] = { x: Number(frame.dataset.x), y: Number(frame.dataset.y) });
-        try { localStorage.setItem('sumitBirthdayLayout', JSON.stringify(positions)); } catch (error) { /* layout saving is optional */ }
-      }
-      function loadSavedLayout() {
-        try { return JSON.parse(localStorage.getItem('sumitBirthdayLayout') || '{}'); } catch (error) { return {}; }
-      }
-      function addPhotoToWall(photo) {
-        const frame = makeFrame(photo, stage.querySelectorAll('.photo-frame').length);
-        layoutUnplacedFrames();
-        const saved = loadSavedLayout()[photo.id];
-        if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
-          frame.dataset.x = String(Math.max(0, Math.min(1, saved.x)));
-          frame.dataset.y = String(Math.max(0, saved.y));
-          frame.dataset.placed = 'true';
-          applyPosition(frame);
-        }
-        updateCount();
-      }
-      async function handleFiles(fileList) {
-        const files = [...fileList].filter(file => file.type && file.type.startsWith('image/'));
-        if (!files.length) { showToast('Choose image files to add to the wall.'); return; }
-        let added = 0;
-        for (const file of files) {
-          if (file.size > 18 * 1024 * 1024) { showToast(`${file.name} is over 18 MB, so it was skipped.`); continue; }
-          const photo = { id: `photo-${Date.now()}-${Math.random().toString(36).slice(2,8)}`, name: file.name, blob: file };
-          try {
-            await storePhoto(photo);
-            photos.push(photo);
-            addPhotoToWall(photo);
-            added++;
-          } catch (error) {
-            console.error(error);
-            showToast('Could not save a photo. Try a smaller image or another browser.');
-          }
-        }
-        if (added) showToast(`${added} ${added === 1 ? 'photo' : 'photos'} added to the wall ✦`);
-      }
-
-      document.getElementById('addPhotosBtn').addEventListener('click', () => input.click());
-      input.addEventListener('change', async event => { await handleFiles(event.target.files); input.value = ''; });
-      document.getElementById('resetLayoutBtn').addEventListener('click', () => {
-        try { localStorage.removeItem('sumitBirthdayLayout'); } catch (error) {}
-        stage.querySelectorAll('.photo-frame').forEach(frame => frame.dataset.placed = 'false');
-        layoutUnplacedFrames();
-        showToast('Photo wall reset. Move the frames around again!');
-      });
-      document.getElementById('clearPhotosBtn').addEventListener('click', async () => {
-        if (!stage.querySelector('.photo-frame')) { showToast('The photo wall is already empty.'); return; }
-        if (!window.confirm('Remove all saved photos from this browser?')) return;
-        try { await clearStoredPhotos(); } catch (error) { console.error(error); }
-        photos = [];
-        stage.querySelectorAll('.photo-frame').forEach(frame => {
-          const img = frame.querySelector('img'); if (img) URL.revokeObjectURL(img.src);
-          frame.remove();
-        });
-        try { localStorage.removeItem('sumitBirthdayLayout'); } catch (error) {}
-        stage.style.height = '500px'; updateCount(); showToast('The photo wall has been cleared.');
-      });
-      ['dragenter','dragover'].forEach(type => stage.addEventListener(type, event => { event.preventDefault(); stage.classList.add('drag-over'); }));
-      ['dragleave','drop'].forEach(type => stage.addEventListener(type, event => { event.preventDefault(); stage.classList.remove('drag-over'); }));
-      stage.addEventListener('drop', event => { if (event.dataTransfer && event.dataTransfer.files) handleFiles(event.dataTransfer.files); });
-
-      async function initPhotos() {
-        try {
-          await openDatabase();
-          // The supplied photos are bundled with the site, so every visitor sees them.
-          const bundledPhotos = BUNDLED_SUMIT_PHOTOS;
-          bundledPhotos.forEach(photo => { photos.push(photo); addPhotoToWall(photo); });
-          // Also restore any extra photos the site owner added in this browser.
-          const savedPhotos = await readAllPhotos();
-          savedPhotos.forEach(photo => { photos.push(photo); addPhotoToWall(photo); });
-          updateCount();
-        } catch (error) {
-          console.error(error);
-          // Even if browser storage is unavailable, bundled photos still render.
-          if (!photos.length) {
-            BUNDLED_SUMIT_PHOTOS.forEach(photo => { photos.push(photo); addPhotoToWall(photo); });
-          }
-          updateCount();
-          showToast('Your photo wall is ready. Extra uploads may need Chrome storage access.');
-        }
-      }
-      window.addEventListener('resize', () => {
-        const size = getFrameSize();
-        stage.querySelectorAll('.photo-frame').forEach(frame => {
-          const x = Number(frame.dataset.x) * stage.clientWidth;
-          const y = Number(frame.dataset.y);
-          frame.dataset.x = String(Math.max(size.w / 2, Math.min(stage.clientWidth - size.w / 2, x)) / stage.clientWidth);
-          frame.dataset.y = String(Math.max(5, Math.min(stage.clientHeight - size.h - 5, y)));
-          applyPosition(frame);
-        });
-      });
-      initPhotos();
-
-      // Candle controls
-      const candles = [...document.querySelectorAll('.candle')];
-      const cakeNote = document.getElementById('cakeNote');
-      function setCandles(lit) {
-        candles.forEach(candle => candle.querySelector('.flame').classList.toggle('off', !lit));
-        cakeNote.textContent = lit ? 'Close your eyes. Think of something good. Ready?' : 'Wish made. May it find its way to you. ✨';
-      }
-      candles.forEach(candle => {
-        const toggle = () => {
-          const flame = candle.querySelector('.flame');
-          flame.classList.toggle('off');
-          if (candles.every(item => item.querySelector('.flame').classList.contains('off'))) {
-            cakeNote.textContent = 'Wish made. May it find its way to you. ✨';
-            launchConfetti(110);
-          } else {
-            cakeNote.textContent = 'One candle at a time. Make that wish count.';
-          }
-        };
-        candle.addEventListener('click', toggle);
-        candle.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); } });
-      });
-      document.getElementById('blowBtn').addEventListener('click', () => { setCandles(false); launchConfetti(170); showToast('Happy birthday, Sumit! Make that wish count.'); });
-      document.getElementById('relightBtn').addEventListener('click', () => { setCandles(true); showToast('Candles relit. You get another wish.'); });
-
-      // Lightweight canvas confetti; no external library required.
-      const canvas = document.getElementById('confetti');
-      const ctx = canvas.getContext('2d');
-      let particles = [];
-      let animationId = 0;
-      let confettiUntil = 0;
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(window.innerWidth * dpr);
-        canvas.height = Math.floor(window.innerHeight * dpr);
-        canvas.style.width = window.innerWidth + 'px';
-        canvas.style.height = window.innerHeight + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      window.addEventListener('resize', resizeCanvas); resizeCanvas();
-      function launchConfetti(amount) {
-        const palette = ['#ffd99b','#ff9fc8','#bca7ff','#a5eedc','#fff2de','#f58faf'];
-        for (let i = 0; i < amount; i++) {
-          particles.push({ x: Math.random() * window.innerWidth, y: -20 - Math.random() * window.innerHeight * .35, vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 4, size: 4 + Math.random() * 6, spin: Math.random() * 6, spinV: (Math.random() - .5) * .18, color: palette[Math.floor(Math.random() * palette.length)], shape: Math.random() > .5 ? 'rect' : 'circle' });
-        }
-        confettiUntil = performance.now() + 4800;
-        if (!animationId) animationId = requestAnimationFrame(drawConfetti);
-      }
-      function drawConfetti(now) {
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        particles = particles.filter(p => p.y < window.innerHeight + 30);
-        particles.forEach(p => {
-          p.x += p.vx; p.y += p.vy; p.vy += .035; p.spin += p.spinV;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.spin); ctx.fillStyle = p.color;
-          if (p.shape === 'rect') ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * .65);
-          else { ctx.beginPath(); ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2); ctx.fill(); }
-          ctx.restore();
-        });
-        if (particles.length && now < confettiUntil) animationId = requestAnimationFrame(drawConfetti);
-        else { particles = []; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); animationId = 0; }
-      }
-    })();
-  </script>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#top"><span class="brand-mark">✦</span>THE SUMIT EDITION</a><nav class="nav-links"><a href="#memories">Memories</a><a href="#note">A little note</a><a href="#" id="navBirthdayRoom">Birthday room</a></nav><div class="kicker">11 · 12 · 2026</div></div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">A little universe, just for you</div><h1>Happy<br>Birthday,<span>Sumit.</span></h1><p class="hero-copy">Today gets its own little spotlight. Here's to <strong>more laughter, unexpected wins, new memories</strong> and a year that treats you ridiculously well. You deserve a day as brilliant as you are.</p><div class="actions"><a class="btn primary" href="#memories">Explore your memories ↗</a><button class="btn ghost" id="openBirthdayRoom" type="button">There's cake inside ✦</button></div><div class="small-note">Made with good vibes, a little nostalgia, and zero boring birthday templates.</div></div><div class="hero-art"><div class="orb"></div><div class="orbit"></div><div class="orbit two"></div><div class="hero-polaroid"><div class="fake-photo">✧</div><p>main character energy</p></div><div class="hero-polaroid"><div class="fake-photo">☼</div><p>another year, more stories</p></div></div></div></section>
+<section class="content gallery-section" id="memories"><div class="wrap"><div class="section-head"><div class="kicker">The photo dump, but make it art</div><h2>A wall of <em>you.</em></h2><p class="section-intro">Nineteen little snapshots, one birthday legend. Tap any frame to open it like a memory.</p></div><div class="gallery-toolbar"><span>✦ Tap a photograph to open it.</span><span>19 memories · curated for Sumit</span></div><div class="photo-stage" id="photoStage" aria-label="Scrapbook gallery"></div><div class="gallery-foot"><span>19 photographs included</span><span>Every frame has its own little moment.</span></div></div></section>
+<section class="content" id="note"><div class="wrap letter-layout"><div class="letter-side"><div class="letter-orb"></div><div class="letter-sticker">For the birthday boy ✦<small>open when smiling</small></div></div><article class="letter-card"><div class="to">A small birthday note</div><h3>Dear Sumit,</h3><p>It's funny how school friendships happen. One day you're just in the same place, in the same classroom, doing the usual things — and somehow, those ordinary days become memories worth keeping.</p><p>Here's to more laughter, more adventures, unexpected wins, and all the little moments in between. Keep being unapologetically you. The world is better with your particular kind of chaos in it.</p><div class="signoff">Stay awesome. Happy birthday! ♡</div></article></div></section>
+</main>
+<section class="birthday-room" id="birthdayRoom" aria-hidden="true" aria-label="Sumit's birthday room"><button class="close-btn" id="closeBirthdayRoom" type="button" aria-label="Close birthday room">×</button><canvas id="fireworksCanvas"></canvas><div class="balloon-layer" id="balloonLayer"></div><div class="room-intro" id="roomIntro"><div class="kicker">A little birthday magic</div><h2>For you, Sumit.</h2><p>Make a wish. This moment is yours.</p></div><div class="cake-reveal" id="cakeReveal" aria-hidden="true"><div class="kicker">The birthday room</div><h2>Make a wish, Sumit.</h2><div class="cake-scene"><div class="cake-glow"></div><div class="cake" id="birthdayCake" aria-label="Pink birthday cake with three candles"><div class="cake-top"></div><div class="cake-body"></div><div class="icing-drip drip1"></div><div class="icing-drip drip2"></div><div class="icing-drip drip3"></div><div class="icing-drip drip4"></div><div class="berry b1"></div><div class="berry b2"></div><div class="berry b3"></div><div class="candle c1"><div class="flame"></div></div><div class="candle c2"><div class="flame"></div></div><div class="candle c3"><div class="flame"></div></div><div class="cake-plate"></div></div></div><div class="cake-controls"><button class="btn primary" id="blowBtn" type="button">✦ Blow out the candles</button><button class="btn ghost" id="cutBtn" type="button" disabled>Cut the cake</button></div><p class="cake-note" id="cakeNote">Close your eyes. Think of something good.</p><p class="wish-line" id="wishLine">May this year be your best plot twist yet.</p></div></section>
+<div class="photo-lightbox" id="photoLightbox" aria-hidden="true" role="dialog" aria-label="Opened photograph"><button class="close-btn" id="closeLightbox" type="button" aria-label="Close photograph">×</button><div class="lightbox-card"><img id="lightboxImage" alt="Opened photograph of Sumit"><p id="lightboxCaption"></p></div></div>
+<footer><div class="wrap">A little birthday corner made for <strong>Sumit</strong> · 11 December 2026<br><span style="display:inline-block;margin-top:8px">Made with ♡ and a suspicious amount of cake.</span></div></footer>
+<script src="check.js" defer></script>
 </body>
 </html>
