@@ -115,6 +115,46 @@ footer{padding:35px 0 45px;border-top:1px solid #ffffff14;text-align:center;colo
  .birthday-room.shutter-show .cake-reveal{visibility:visible}
 }
 
+
+/* Birthday soundtrack player */
+.music-dock{position:fixed;z-index:50;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid #ffffff25;border-radius:18px;background:linear-gradient(115deg,#211833ed,#352044ed);backdrop-filter:blur(18px);box-shadow:0 14px 45px #0008}
+.music-meta{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.music-kicker{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:#ffd99b}
+.music-meta strong{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-dock select{max-width:125px;min-width:0;padding:9px 8px;border:1px solid #ffffff30;border-radius:10px;background:#ffffff12;color:#fff;font:500 .72rem var(--sans)}
+.music-dock select option{color:#211833}
+.music-play{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:50%;background:linear-gradient(135deg,#ffd99b,#ff9fc8,#bca7ff);color:#25152a;font-weight:800;cursor:pointer}
+@media(max-width:430px){.music-dock{gap:8px;padding:9px}.music-meta strong{font-size:.69rem}.music-kicker{font-size:.52rem}.music-dock select{max-width:105px;font-size:.66rem;padding:8px 5px}.music-play{width:36px;height:36px;flex-basis:36px}}
+
+
+/* Fixed cake slice: the same wedge is cut twice, then physically lifted away. */
+.cake{overflow:visible}
+.cake-top,.cake-body{transition:clip-path .45s ease}
+.cake-slice-piece{
+ position:absolute;z-index:13;left:57%;top:42%;width:27%;height:43%;
+ opacity:0;pointer-events:none;transform:translate(0,0) rotate(0deg);
+ transform-origin:50% 50%;
+ background:linear-gradient(135deg,#fff0df 0 22%,#ffc0d5 23% 38%,#d58fbe 39% 100%);
+ clip-path:polygon(8% 0,100% 13%,100% 100%,0 82%);
+ border:1px solid #ffe9ef;
+ filter:drop-shadow(0 5px 5px #0005);
+}
+.cake-slice-piece::after{
+ content:"";position:absolute;inset:15% 8% 8% 10%;
+ background:repeating-linear-gradient(180deg,#fff0df 0 9px,#e9a9c9 10px 18px);
+ clip-path:polygon(8% 0,100% 13%,100% 100%,0 82%);
+ opacity:.65;
+}
+.cake-cut .cake-top{clip-path:polygon(0 0,100% 0,100% 100%,80% 100%,70% 73%,61% 44%,53% 0,0 0)}
+.cake-cut .cake-body{clip-path:polygon(0 0,100% 0,100% 100%,80% 100%,70% 73%,61% 44%,53% 0,0 0)}
+.cake-cut .icing-drip.drip3,.cake-cut .berry.b3{opacity:.15}
+.cake-slice-piece.leaving{opacity:1;animation:cakeSliceMove .95s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes cakeSliceMove{
+ 0%{opacity:1;transform:translate(0,0) rotate(0)}
+ 35%{opacity:1;transform:translate(16px,8px) rotate(8deg)}
+ 100%{opacity:1;transform:translate(82px,48px) rotate(20deg)}
+}
+
 </style>
 </head>
 <body>
@@ -126,6 +166,19 @@ footer{padding:35px 0 45px;border-top:1px solid #ffffff14;text-align:center;colo
 </main>
 <section class="birthday-room" id="birthdayRoom" aria-hidden="true" aria-label="Sumit's birthday room"><button class="close-btn" id="closeBirthdayRoom" type="button" aria-label="Close birthday room">×</button><canvas id="fireworksCanvas"></canvas><div class="balloon-layer" id="balloonLayer"></div><div class="room-intro" id="roomIntro"><div class="kicker">A little birthday magic</div><h2>For you, Sumit.</h2><p>Make a wish. This moment is yours.</p></div><div class="cake-reveal" id="cakeReveal" aria-hidden="true"><div class="kicker">The birthday room</div><h2>Make a wish, Sumit.</h2><div class="cake-scene" id="cakeScene"><div class="cake-glow"></div><div class="cake-knife" id="cakeKnife" aria-hidden="true"><span class="knife-handle"></span><span class="knife-blade"></span></div><div class="cake" id="birthdayCake" aria-label="Pink birthday cake with three candles"><div class="cake-top"></div><div class="cake-body"></div><div class="icing-drip drip1"></div><div class="icing-drip drip2"></div><div class="icing-drip drip3"></div><div class="icing-drip drip4"></div><div class="berry b1"></div><div class="berry b2"></div><div class="berry b3"></div><div class="candle c1"><div class="flame"></div></div><div class="candle c2"><div class="flame"></div></div><div class="candle c3"><div class="flame"></div></div><div class="cake-plate"></div></div></div><div class="cake-controls"><button class="btn primary" id="blowBtn" type="button">✦ Blow out the candles</button><button class="btn ghost" id="cutBtn" type="button" disabled>Cut the cake</button></div><p class="cake-note" id="cakeNote">Close your eyes. Think of something good.</p><p class="wish-line" id="wishLine">May this year be your best plot twist yet.</p></div></section>
 <div class="photo-lightbox" id="photoLightbox" aria-hidden="true" role="dialog" aria-label="Opened photograph"><button class="close-btn" id="closeLightbox" type="button" aria-label="Close photograph">×</button><div class="lightbox-card"><img id="lightboxImage" alt="Opened photograph of Sumit"><p id="lightboxCaption"></p></div></div>
+
+<div class="music-dock" id="musicDock" aria-label="Birthday music player">
+  <div class="music-meta"><span class="music-kicker">A soundtrack for today</span><strong id="musicTrackName">This One's for You, Sumit</strong></div>
+  <select id="musicSelect" aria-label="Choose birthday song">
+    <option value="english">English version</option>
+    <option value="hindi">Hindi version</option>
+  </select>
+  <button class="music-play" id="musicToggle" type="button" aria-label="Play birthday song">▶</button>
+  <audio id="birthdayAudio" preload="metadata" loop>
+    <source src="sumit-birthday-english.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
 <footer><div class="wrap">A little birthday corner made for <strong>Sumit</strong> · 11 December 2026<br><span style="display:inline-block;margin-top:8px">Made with ♡ and a suspicious amount of cake.</span></div></footer>
 <script src="check.js" defer></script>
 </body>
