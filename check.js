@@ -11,6 +11,27 @@ const musicTracks={
   english:{src:musicBase+'sumit-birthday-english.mp3',title:"This One's for You, Sumit"},
   hindi:{src:musicBase+'sumit-birthday-hindi.mp3',title:'Janamdin Mubarak, Sumit'}
 };
+const entryGate=document.getElementById('entryGate');
+const enterSite=document.getElementById('enterSite');
+const stayOutside=document.getElementById('stayOutside');
+enterSite.addEventListener('click',()=>{
+  entryGate.classList.add('hidden');
+  document.body.style.overflowX='hidden';
+  musicStatus.textContent='Starting birthday music…';
+  musicAudio.src=musicTracks[musicSelect.value] ? musicTracks[musicSelect.value].src : musicTracks.english.src;
+  musicAudio.load();
+  const start=musicAudio.play();
+  if(start&&typeof start.then==='function'){
+    start.then(()=>{musicButton('Ⅱ','Pause birthday song');musicStatus.textContent='Now playing';})
+      .catch(error=>{musicButton('▶','Play birthday song');musicStatus.textContent='Tap play if music does not start: '+(error&&error.message?error.message:'audio unavailable');});
+  }
+});
+stayOutside.addEventListener('click',()=>{
+  const question=document.querySelector('.entry-question');
+  question.textContent='Whenever you’re ready.';
+  stayOutside.textContent='Stay here';
+});
+
 function musicButton(state,label){musicToggle.textContent=state;musicToggle.setAttribute('aria-label',label);}
 function setMusicTrack(key){
   const track=musicTracks[key]||musicTracks.english;

@@ -145,9 +145,39 @@ footer{padding:35px 0 45px;border-top:1px solid #ffffff14;text-align:center;colo
 .cake-slice-piece.leaving{opacity:1;animation:cakeSliceMove .85s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes cakeSliceMove{0%{opacity:1;transform:translate(0,0) rotate(0)}35%{opacity:1;transform:translate(14px,7px) rotate(6deg)}100%{opacity:1;transform:translate(58px,28px) rotate(13deg)}}
 
+
+/* First-screen invitation gate */
+.entry-gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;
+ background:radial-gradient(ellipse at 50% 42%,#39234f 0%,#1a102b 48%,#090711 100%);
+ transition:opacity .75s ease,visibility .75s ease}
+.entry-gate::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(1px 1px at 15% 22%,#fff 99%,transparent),radial-gradient(1px 1px at 72% 18%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 84% 73%,#ffd99b 99%,transparent),radial-gradient(1px 1px at 28% 82%,#fff 99%,transparent);
+ background-size:190px 190px,230px 230px,270px 270px,310px 310px}
+.entry-gate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.entry-content{position:relative;text-align:center;width:min(100%,560px);animation:entryFloat 4s ease-in-out infinite}
+.entry-mark{color:#ffd99b;font-size:1.3rem;letter-spacing:.5em;margin-bottom:30px}
+.entry-question{font:700 clamp(2.8rem,9vw,5.4rem)/1.05 var(--serif);color:#fff0dc;margin:0 0 38px;letter-spacing:-.035em}
+.entry-actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+.entry-actions button{min-width:142px;padding:15px 25px;border-radius:999px;border:1px solid #ffffff40;cursor:pointer;font-weight:700;transition:transform .2s,box-shadow .2s}
+.entry-actions button:active{transform:scale(.97)}
+.entry-enter{color:#25152a;background:linear-gradient(110deg,#ffd99b,#ff9fc8,#bca7ff);box-shadow:0 10px 35px #d38fc755}
+.entry-stay{color:#f8eefa;background:#ffffff0b}
+@keyframes entryFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
 </style>
 </head>
 <body>
+<section class="entry-gate" id="entryGate" aria-label="Welcome">
+  <div class="entry-content">
+    <div class="entry-mark">✦ ✧ ✦</div>
+    <h1 class="entry-question">Do you want to enter?</h1>
+    <div class="entry-actions">
+      <button class="entry-enter" id="enterSite" type="button">Enter ✦</button>
+      <button class="entry-stay" id="stayOutside" type="button">Not now</button>
+    </div>
+  </div>
+</section>
+
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#top"><span class="brand-mark">✦</span>THE SUMIT EDITION</a><nav class="nav-links"><a href="#memories">Memories</a><a href="#note">A little note</a><a href="#" id="navBirthdayRoom">Birthday room</a></nav><div class="kicker">11 · 12 · 2026</div></div></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">A little universe, just for you</div><h1>Happy<br>Birthday,<span>Sumit.</span></h1><p class="hero-copy">Today gets its own little spotlight. Here's to <strong>more laughter, unexpected wins, new memories</strong> and a year that treats you ridiculously well. You deserve a day as brilliant as you are.</p><div class="actions"><a class="btn primary" href="#memories">Explore your memories ↗</a><button class="btn ghost" id="openBirthdayRoom" type="button">There's cake inside ✦</button></div><div class="small-note">Made with good vibes, a little nostalgia, and zero boring birthday templates.</div></div><div class="hero-art"><div class="orb"></div><div class="orbit"></div><div class="orbit two"></div><div class="hero-polaroid"><div class="fake-photo">✧</div><p>main character energy</p></div><div class="hero-polaroid"><div class="fake-photo">☼</div><p>another year, more stories</p></div></div></div></section>
