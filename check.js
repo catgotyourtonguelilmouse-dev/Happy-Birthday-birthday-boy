@@ -36,17 +36,123 @@ function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWi
 resize();addEventListener('resize',resize);
 function burst(x,y){const colors=['#ffd99b','#ff9fc8','#bca7ff','#a5eedc','#fff2de'];for(let i=0;i<64;i++){const a=Math.PI*2*i/64,s=1.2+Math.random()*3.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color:colors[i%colors.length],size:1.5+Math.random()*2});}}
 function draw(now){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life-=.012;ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;if(now<endAt||particles.length)raf=requestAnimationFrame(draw);else{ctx.clearRect(0,0,innerWidth,innerHeight);raf=0;}}
-function fireworks(){endAt=performance.now()+3600;for(let i=0;i<8;i++)setTimeout(()=>burst(innerWidth*(.1+Math.random()*.8),innerHeight*(.12+Math.random()*.48)),i*380);if(!raf)raf=requestAnimationFrame(draw);}
-function balloons(){const layer=document.getElementById('balloonLayer');layer.innerHTML='';const colors=['#ff9fc8','#bca7ff','#ffd99b','#a5eedc','#f5d9ff'];for(let i=0;i<22;i++){const b=document.createElement('i');b.className='balloon';b.style.left=Math.random()*94+'%';b.style.background=colors[i%colors.length];b.style.setProperty('--duration',6+Math.random()*5+'s');b.style.setProperty('--drift',-35+Math.random()*70+'px');b.style.animationDelay=Math.random()*1.8+'s';layer.appendChild(b);}}
+function fireworks(intense=false){
+  endAt=performance.now()+(intense?3900:3600);
+  const count=intense?34:8,spacing=intense?105:380;
+  for(let i=0;i<count;i++)setTimeout(()=>{
+    const x=intense?innerWidth*(.04+Math.random()*.92):innerWidth*(.1+Math.random()*.8);
+    const y=intense?innerHeight*(.04+Math.random()*.82):innerHeight*(.12+Math.random()*.48);
+    burst(x,y);
+    if(intense){burst(Math.min(innerWidth-10,Math.max(10,x+(Math.random()-.5)*100)),Math.min(innerHeight-10,Math.max(10,y+(Math.random()-.5)*85)));}
+  },i*spacing);
+  if(!raf)raf=requestAnimationFrame(draw);
+}
+function balloons(){
+  const layer=document.getElementById('balloonLayer');
+  layer.innerHTML='';layer.className='balloon-layer';
+  const colors=['#ff9fc8','#bca7ff','#ffd99b','#a5eedc','#f5d9ff','#ffc5a8','#c6b5ff'];
+  // A close-packed grid makes the balloons read as one full-screen shutter.
+  const columns=13,rows=11;
+  const cellW=100/columns,cellH=100/rows;
+  for(let row=0;row<rows;row++){
+    for(let col=0;col<columns;col++){
+      const b=document.createElement('i');b.className='balloon';
+      const width=cellW*(1.12+Math.random()*.18);
+      const height=cellH*(1.16+Math.random()*.18);
+      b.style.width=width+'vw';b.style.height=height+'vh';
+      b.style.left=(col*cellW-cellW*.06+(Math.random()*2-1)*1.2)+'%';
+      b.style.top=(row*cellH-cellH*.05+(Math.random()*2-1)*.7)+'%';
+      b.style.background=colors[(row*3+col+Math.floor(Math.random()*colors.length))%colors.length];
+      b.style.animationDelay=(row*.045+col*.008+Math.random()*.12)+'s';
+      layer.appendChild(b);
+    }
+  }
+  layer.classList.add('curtain-active');
+}
 function clearTimers(){timers.forEach(clearTimeout);timers=[];}
-function openRoom(e){if(e)e.preventDefault();clearTimers();room.classList.add('active');room.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';intro.classList.remove('hide');reveal.classList.remove('show');reveal.setAttribute('aria-hidden','true');balloons();fireworks();timers.push(setTimeout(()=>intro.classList.add('hide'),1900));timers.push(setTimeout(()=>{reveal.classList.add('show');reveal.setAttribute('aria-hidden','false');},2500));}
-function resetCake(){document.querySelectorAll('#birthdayRoom .flame').forEach(f=>f.classList.remove('off'));blow.disabled=false;cut.disabled=true;cake.classList.remove('cake-cut');note.textContent='Close your eyes. Think of something good.';wish.textContent='May this year be your best plot twist yet.';}
-function closeRoom(){clearTimers();room.classList.remove('active');room.setAttribute('aria-hidden','true');document.body.style.overflow='';if(raf){cancelAnimationFrame(raf);raf=0;}particles=[];ctx.clearRect(0,0,innerWidth,innerHeight);resetCake();}
+function openRoom(e){
+  if(e)e.preventDefault();
+  clearTimers();
+  room.classList.add('active','shutter-show');
+  room.classList.remove('cake-uncovered');
+  room.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  intro.classList.remove('hide');
+  reveal.classList.remove('show');
+  reveal.setAttribute('aria-hidden','true');
+  const layer=document.getElementById('balloonLayer');
+  layer.className='balloon-layer';layer.innerHTML='';
+  // Phase 1: a continuous, page-filling fireworks celebration.
+  fireworks(true);
+  // Phase 2: the balloons rise into a dense shutter over the entire screen.
+  timers.push(setTimeout(()=>{
+    balloons();
+    room.classList.add('shutter-show');
+  },3900));
+  // Phase 3: once the balloon curtain has covered the page, it lifts to the top.
+  timers.push(setTimeout(()=>{
+    layer.classList.remove('curtain-active');
+    layer.classList.add('curtain-lift');
+  },6500));
+  // Phase 4: the cake is revealed only after the shutter has cleared.
+  timers.push(setTimeout(()=>{
+    room.classList.remove('shutter-show');
+    room.classList.add('cake-uncovered');
+    reveal.classList.add('show');
+    reveal.setAttribute('aria-hidden','false');
+  },8850));
+}
+function resetCake(){document.querySelectorAll('#birthdayRoom .flame').forEach(f=>f.classList.remove('off'));blow.disabled=false;cut.disabled=true;cut.textContent='Cut the cake';cake.classList.remove('cake-cut');knife.classList.remove('show');cakeScene.classList.remove('knife-ready');knifeMode=false;swipes=0;pointerStart=null;swipeHint.textContent='Swipe down across the cake twice to cut it.';[...swipeProgress.children].forEach(dot=>dot.classList.remove('done'));sliceLine.classList.remove('visible');note.textContent='Close your eyes. Think of something good.';wish.textContent='May this year be your best plot twist yet.';}
+function closeRoom(){clearTimers();room.classList.remove('active','shutter-show','cake-uncovered');room.setAttribute('aria-hidden','true');document.body.style.overflow='';const layer=document.getElementById('balloonLayer');layer.className='balloon-layer';layer.innerHTML='';if(raf){cancelAnimationFrame(raf);raf=0;}particles=[];ctx.clearRect(0,0,innerWidth,innerHeight);resetCake();}
 document.getElementById('openBirthdayRoom').addEventListener('click',openRoom);
 document.getElementById('navBirthdayRoom').addEventListener('click',openRoom);
 document.getElementById('closeBirthdayRoom').addEventListener('click',closeRoom);
 const candles=[...document.querySelectorAll('#birthdayRoom .flame')],blow=document.getElementById('blowBtn'),cut=document.getElementById('cutBtn'),cake=document.getElementById('birthdayCake'),note=document.getElementById('cakeNote'),wish=document.getElementById('wishLine');
 blow.addEventListener('click',()=>{candles.forEach(f=>f.classList.add('off'));for(let i=0;i<3;i++){const smoke=document.createElement('span');smoke.className='cake-smoke';smoke.style.left=(30+i*18)+'%';smoke.style.top='4px';cake.appendChild(smoke);setTimeout(()=>smoke.remove(),1600);}blow.disabled=true;cut.disabled=false;note.textContent='Wish made. Now for the best part…';fireworks();});
-cut.addEventListener('click',()=>{cake.classList.add('cake-cut');cut.disabled=true;note.textContent='A slice of happiness, coming right up.';wish.textContent='HAPPY BIRTHDAY, SUMIT! ✦';fireworks();for(let i=0;i<5;i++)setTimeout(()=>burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.4)),i*180);});
+
+const cakeScene=document.getElementById('cakeScene');
+const knife=document.getElementById('cakeKnife');
+const swipeHint=document.createElement('p');swipeHint.className='swipe-hint';swipeHint.id='swipeHint';swipeHint.textContent='Swipe down across the cake twice to cut it.';
+const swipeProgress=document.createElement('div');swipeProgress.className='swipe-progress';swipeProgress.setAttribute('aria-label','Cake cutting progress');
+for(let i=0;i<2;i++){const dot=document.createElement('i');swipeProgress.appendChild(dot);}
+document.querySelector('.cake-controls').after(swipeHint,swipeProgress);
+let knifeMode=false,swipes=0,pointerStart=null;
+const sliceLine=document.createElement('div');sliceLine.className='cake-slice-line';cake.appendChild(sliceLine);
+function finishCakeCut(){
+  cake.classList.add('cake-cut');knife.classList.remove('show');knifeMode=false;cakeScene.classList.remove('knife-ready');
+  swipeHint.textContent='Perfect cut! Cake time. ✦';cut.disabled=true;cut.textContent='Cake cut!';
+  wish.textContent='HAPPY BIRTHDAY, SUMIT! ✦';fireworks();
+  for(let i=0;i<5;i++)setTimeout(()=>burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.4)),i*180);
+}
+cut.addEventListener('click',()=>{
+  if(!blow.disabled || cut.disabled)return;
+  knifeMode=true;swipes=0;pointerStart=null;
+  knife.classList.add('show');cakeScene.classList.add('knife-ready');
+  cut.disabled=true;cut.textContent='Knife ready';
+  swipeHint.textContent='Swipe down across the cake twice.';
+  [...swipeProgress.children].forEach(dot=>dot.classList.remove('done'));
+});
+cakeScene.addEventListener('pointerdown',e=>{
+  if(!knifeMode || e.target.closest('button'))return;
+  pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId};
+  try{cakeScene.setPointerCapture(e.pointerId);}catch(_){}
+});
+cakeScene.addEventListener('pointerup',e=>{
+  if(!knifeMode || !pointerStart || pointerStart.id!==e.pointerId)return;
+  const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;
+  pointerStart=null;
+  if(dy>45 && Math.abs(dy)>Math.abs(dx)*1.15){
+    swipes++;
+    const dot=swipeProgress.children[swipes-1];if(dot)dot.classList.add('done');
+    knife.animate([{transform:'translate(-50%,0) rotate(-28deg)'},{transform:'translate(-50%,125px) rotate(-18deg)'},{transform:'translate(-50%,0) rotate(-28deg)'}],{duration:430,easing:'ease-out'});
+    sliceLine.classList.add('visible');
+    if(swipes===1){swipeHint.textContent='One more swipe down!';}
+    if(swipes>=2){swipeHint.textContent='And… slice!';setTimeout(finishCakeCut,350);}
+  }else{
+    swipeHint.textContent='Swipe straight down across the cake.';
+  }
+});
+cakeScene.addEventListener('pointercancel',()=>{pointerStart=null;});
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(lightbox.classList.contains('open'))closePhoto();else if(room.classList.contains('active'))closeRoom();}});
 })();
