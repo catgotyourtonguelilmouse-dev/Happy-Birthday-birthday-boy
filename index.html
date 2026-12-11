@@ -55,10 +55,10 @@ footer{padding:35px 0 45px;border-top:1px solid #ffffff14;text-align:center;colo
 .flame{position:absolute;top:-22px;left:1px;width:9px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(45deg);background:radial-gradient(circle at 65% 70%,#fff9cf 0 20%,#ffd15e 45%,#ff7b5f 75%);box-shadow:0 0 15px 5px #ffb75b7a;animation:flicker .6s infinite alternate;transform-origin:bottom center}.flame.off{display:none}
 @keyframes flicker{from{transform:rotate(43deg) scale(.92)}to{transform:rotate(48deg) scale(1.08)}}
 .cake-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.cake-note{margin:16px 0 0;color:#c8bbd7;font-size:.85rem}.wish-line{color:#ffe4b8;font:italic 1.2rem var(--serif);margin-top:18px}
-.cake-controls button:disabled{opacity:.35;cursor:not-allowed}.cake-cut{animation:cutCake 1s ease forwards}@keyframes cutCake{to{transform:rotateX(5deg) scale(.88) translateY(8px);filter:brightness(1.2)}}
+.cake-controls button:disabled{opacity:.35;cursor:not-allowed}
 .cake-smoke{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffffff9c;filter:blur(4px);animation:smokeUp 1.5s ease-out forwards;pointer-events:none}@keyframes smokeUp{to{transform:translateY(-65px) scale(4);opacity:0}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-15px) rotate(2deg)}}
-@media(max-width:760px){.hero-grid,.letter-layout{grid-template-columns:1fr}.hero{padding:65px 0}.hero-art{height:340px}.hero-polaroid{width:125px}.fake-photo{height:112px}.nav-links{display:none}.photo-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.photo-frame{padding:7px 7px 34px}.frame-caption{font-size:.7rem}.letter-side{min-height:260px}.letter-orb{width:200px;height:200px}.cake-scene{min-height:265px}.cake{transform:scale(.76)}.cake-cut{animation:cutCakeSmall 1s ease forwards}@keyframes cutCakeSmall{to{transform:scale(.76) translateY(8px);filter:brightness(1.2)}}}
+@media(max-width:760px){.hero-grid,.letter-layout{grid-template-columns:1fr}.hero{padding:65px 0}.hero-art{height:340px}.hero-polaroid{width:125px}.fake-photo{height:112px}.nav-links{display:none}.photo-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.photo-frame{padding:7px 7px 34px}.frame-caption{font-size:.7rem}.letter-side{min-height:260px}.letter-orb{width:200px;height:200px}.cake-scene{min-height:265px}.cake{transform:scale(.76)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* Knife interaction: the guest must make two deliberate downward swipes. */
@@ -119,41 +119,31 @@ footer{padding:35px 0 45px;border-top:1px solid #ffffff14;text-align:center;colo
 /* Birthday soundtrack player */
 .music-dock{position:fixed;z-index:50;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid #ffffff25;border-radius:18px;background:linear-gradient(115deg,#211833ed,#352044ed);backdrop-filter:blur(18px);box-shadow:0 14px 45px #0008}
 .music-meta{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.music-status{position:absolute;left:12px;right:12px;bottom:-19px;text-align:center;font-size:.62rem;color:#ffe4b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .music-kicker{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:#ffd99b}
 .music-meta strong{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .music-dock select{max-width:125px;min-width:0;padding:9px 8px;border:1px solid #ffffff30;border-radius:10px;background:#ffffff12;color:#fff;font:500 .72rem var(--sans)}
 .music-dock select option{color:#211833}
 .music-play{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:50%;background:linear-gradient(135deg,#ffd99b,#ff9fc8,#bca7ff);color:#25152a;font-weight:800;cursor:pointer}
-@media(max-width:430px){.music-dock{gap:8px;padding:9px}.music-meta strong{font-size:.69rem}.music-kicker{font-size:.52rem}.music-dock select{max-width:105px;font-size:.66rem;padding:8px 5px}.music-play{width:36px;height:36px;flex-basis:36px}}
+@media(max-width:430px){.music-dock{gap:8px;padding:9px}.music-status{bottom:-17px;font-size:.58rem}.music-meta strong{font-size:.69rem}.music-kicker{font-size:.52rem}.music-dock select{max-width:105px;font-size:.66rem;padding:8px 5px}.music-play{width:36px;height:36px;flex-basis:36px}}
 
 
-/* Fixed cake slice: the same wedge is cut twice, then physically lifted away. */
+/* A small, clean slice is lifted from the front-right edge. The cake body stays intact. */
 .cake{overflow:visible}
-.cake-top,.cake-body{transition:clip-path .45s ease}
 .cake-slice-piece{
- position:absolute;z-index:13;left:57%;top:42%;width:27%;height:43%;
+ position:absolute;z-index:13;left:70%;top:108px;width:48px;height:78px;
  opacity:0;pointer-events:none;transform:translate(0,0) rotate(0deg);
- transform-origin:50% 50%;
- background:linear-gradient(135deg,#fff0df 0 22%,#ffc0d5 23% 38%,#d58fbe 39% 100%);
- clip-path:polygon(8% 0,100% 13%,100% 100%,0 82%);
- border:1px solid #ffe9ef;
- filter:drop-shadow(0 5px 5px #0005);
+ transform-origin:35% 70%;
+ clip-path:polygon(0 0,100% 12%,88% 100%,12% 86%);
+ background:linear-gradient(180deg,#ffd4df 0 22%,#e9a2c6 23% 48%,#bd7bb2 49% 100%);
+ border:1px solid #ffe9ef;filter:drop-shadow(0 4px 5px #0006);
 }
-.cake-slice-piece::after{
- content:"";position:absolute;inset:15% 8% 8% 10%;
- background:repeating-linear-gradient(180deg,#fff0df 0 9px,#e9a9c9 10px 18px);
- clip-path:polygon(8% 0,100% 13%,100% 100%,0 82%);
- opacity:.65;
-}
-.cake-cut .cake-top{clip-path:polygon(0 0,100% 0,100% 100%,80% 100%,70% 73%,61% 44%,53% 0,0 0)}
-.cake-cut .cake-body{clip-path:polygon(0 0,100% 0,100% 100%,80% 100%,70% 73%,61% 44%,53% 0,0 0)}
-.cake-cut .icing-drip.drip3,.cake-cut .berry.b3{opacity:.15}
-.cake-slice-piece.leaving{opacity:1;animation:cakeSliceMove .95s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes cakeSliceMove{
- 0%{opacity:1;transform:translate(0,0) rotate(0)}
- 35%{opacity:1;transform:translate(16px,8px) rotate(8deg)}
- 100%{opacity:1;transform:translate(82px,48px) rotate(20deg)}
-}
+.cake-slice-piece::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:linear-gradient(135deg,#fff0df,#ffb9d1 65%,#d69bd3);border-radius:50% 50% 20% 20%}
+.cake-slice-piece::after{content:"";position:absolute;left:5px;right:5px;top:25px;bottom:5px;background:repeating-linear-gradient(180deg,#fff0df 0 8px,#e9a9c9 9px 16px);opacity:.9}
+.cake-cut-gap{position:absolute;z-index:11;left:70%;top:108px;width:48px;height:78px;opacity:0;pointer-events:none;clip-path:polygon(0 0,100% 12%,88% 100%,12% 86%);background:linear-gradient(135deg,#251638,#17102c 70%)}
+.cake-cut .cake-cut-gap{opacity:1}
+.cake-slice-piece.leaving{opacity:1;animation:cakeSliceMove .85s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes cakeSliceMove{0%{opacity:1;transform:translate(0,0) rotate(0)}35%{opacity:1;transform:translate(14px,7px) rotate(6deg)}100%{opacity:1;transform:translate(58px,28px) rotate(13deg)}}
 
 </style>
 </head>
@@ -174,9 +164,10 @@ footer{padding:35px 0 45px;border-top:1px solid #ffffff14;text-align:center;colo
     <option value="hindi">Hindi version</option>
   </select>
   <button class="music-play" id="musicToggle" type="button" aria-label="Play birthday song">▶</button>
-  <audio id="birthdayAudio" preload="metadata" loop>
-    <source src="sumit-birthday-english.mp3" type="audio/mpeg">
+  <audio id="birthdayAudio" preload="metadata" loop playsinline>
+    <source src="https://catgotyourtonguelilmouse-dev.github.io/Happy-Birthday-birthday-boy/sumit-birthday-english.mp3" type="audio/mpeg">
   </audio>
+  <span class="music-status" id="musicStatus" role="status" aria-live="polite">Tap play to listen</span>
 </div>
 
 <footer><div class="wrap">A little birthday corner made for <strong>Sumit</strong> · 11 December 2026<br><span style="display:inline-block;margin-top:8px">Made with ♡ and a suspicious amount of cake.</span></div></footer>

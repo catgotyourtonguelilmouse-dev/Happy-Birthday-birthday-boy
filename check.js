@@ -5,30 +5,34 @@ const musicAudio=document.getElementById('birthdayAudio');
 const musicSelect=document.getElementById('musicSelect');
 const musicToggle=document.getElementById('musicToggle');
 const musicTrackName=document.getElementById('musicTrackName');
+const musicStatus=document.getElementById('musicStatus');
+const musicBase='https://catgotyourtonguelilmouse-dev.github.io/Happy-Birthday-birthday-boy/';
 const musicTracks={
-  english:{src:'sumit-birthday-english.mp3',title:"This One's for You, Sumit"},
-  hindi:{src:'sumit-birthday-hindi.mp3',title:'Janamdin Mubarak, Sumit'}
+  english:{src:musicBase+'sumit-birthday-english.mp3',title:"This One's for You, Sumit"},
+  hindi:{src:musicBase+'sumit-birthday-hindi.mp3',title:'Janamdin Mubarak, Sumit'}
 };
-function setMusicTrack(key,autoPlay=false){
+function musicButton(state,label){musicToggle.textContent=state;musicToggle.setAttribute('aria-label',label);}
+function setMusicTrack(key){
   const track=musicTracks[key]||musicTracks.english;
-  musicAudio.pause();
-  musicAudio.src=track.src;
-  musicAudio.load();
-  musicTrackName.textContent=track.title;
-  musicToggle.textContent='▶';
-  musicToggle.setAttribute('aria-label','Play birthday song');
-  if(autoPlay) musicAudio.play().then(()=>{musicToggle.textContent='Ⅱ';musicToggle.setAttribute('aria-label','Pause birthday song');}).catch(()=>{});
+  musicAudio.pause();musicAudio.src=track.src;musicAudio.load();
+  musicTrackName.textContent=track.title;musicButton('▶','Play birthday song');
+  musicStatus.textContent='Ready — tap play';
 }
-musicSelect.addEventListener('change',()=>setMusicTrack(musicSelect.value,false));
+musicSelect.addEventListener('change',()=>setMusicTrack(musicSelect.value));
 musicToggle.addEventListener('click',()=>{
-  if(musicAudio.paused){
-    musicAudio.play().then(()=>{musicToggle.textContent='Ⅱ';musicToggle.setAttribute('aria-label','Pause birthday song');}).catch(()=>{});
-  }else{
-    musicAudio.pause();musicToggle.textContent='▶';musicToggle.setAttribute('aria-label','Play birthday song');
+  if(!musicAudio.paused){musicAudio.pause();return;}
+  musicStatus.textContent='Loading song…';musicButton('…','Loading birthday song');
+  const attempt=musicAudio.play();
+  if(attempt&&typeof attempt.then==='function'){
+    attempt.then(()=>{musicButton('Ⅱ','Pause birthday song');musicStatus.textContent='Now playing';})
+    .catch(error=>{musicButton('▶','Play birthday song');musicStatus.textContent='Could not play: '+(error&&error.message?error.message:'audio unavailable');});
   }
 });
-musicAudio.addEventListener('ended',()=>{musicToggle.textContent='▶';musicToggle.setAttribute('aria-label','Play birthday song');});
-
+musicAudio.addEventListener('playing',()=>{musicButton('Ⅱ','Pause birthday song');musicStatus.textContent='Now playing';});
+musicAudio.addEventListener('pause',()=>{if(musicAudio.ended)return;musicButton('▶','Play birthday song');if(musicAudio.currentTime>0)musicStatus.textContent='Paused';});
+musicAudio.addEventListener('waiting',()=>{musicStatus.textContent='Buffering…';});
+musicAudio.addEventListener('error',()=>{const code=musicAudio.error?musicAudio.error.code:'unknown';musicButton('▶','Play birthday song');musicStatus.textContent='Audio error '+code+' — check Pages audio URL';});
+musicAudio.addEventListener('ended',()=>{musicButton('▶','Play birthday song');musicStatus.textContent='Track ended';});
 const photos = [
 ['Sumit · 01','the birthday boy'],['Sumit · 02','main character energy'],['Sumit · 03','a classic portrait'],
 ['Sumit · 04','good times by the water'],['Sumit · 05','the candid collection'],['Sumit · 06','effortlessly cool'],
@@ -136,11 +140,12 @@ function openRoom(e){
   timers.push(setTimeout(()=>{
     room.classList.remove('shutter-show');
     room.classList.add('cake-uncovered');
+    intro.classList.add('hide');
     reveal.classList.add('show');
     reveal.setAttribute('aria-hidden','false');
   },9000));
 }
-function resetCake(){document.querySelectorAll('#birthdayRoom .flame').forEach(f=>f.classList.remove('off'));blow.disabled=false;cut.disabled=true;cut.textContent='Cut the cake';cake.classList.remove('cake-cut');knife.classList.remove('show');cakeScene.classList.remove('knife-ready');knifeMode=false;swipes=0;pointerStart=null;swipeHint.textContent='Swipe down across the cake twice to cut it.';[...swipeProgress.children].forEach(dot=>dot.classList.remove('done'));sliceLine.classList.remove('visible');slicePiece.classList.remove('leaving');slicePiece.style.opacity='0';slicePiece.style.left='57%';knife.style.left='50%';sliceX=null;note.textContent='Close your eyes. Think of something good.';wish.textContent='May this year be your best plot twist yet.';}
+function resetCake(){document.querySelectorAll('#birthdayRoom .flame').forEach(f=>f.classList.remove('off'));blow.disabled=false;cut.disabled=true;cut.textContent='Cut the cake';cake.classList.remove('cake-cut');knife.classList.remove('show');cakeScene.classList.remove('knife-ready');knifeMode=false;swipes=0;pointerStart=null;swipeHint.textContent='Swipe down across the cake twice to cut it.';[...swipeProgress.children].forEach(dot=>dot.classList.remove('done'));sliceLine.classList.remove('visible');slicePiece.classList.remove('leaving');sliceGap.style.opacity='0';slicePiece.style.opacity='0';slicePiece.style.left='70%';sliceGap.style.opacity='0';knife.style.left='50%';sliceX=null;note.textContent='Close your eyes. Think of something good.';wish.textContent='May this year be your best plot twist yet.';}
 function closeRoom(){clearTimers();room.classList.remove('active','shutter-show','cake-uncovered');room.setAttribute('aria-hidden','true');document.body.style.overflow='';const layer=document.getElementById('balloonLayer');layer.className='balloon-layer';layer.innerHTML='';if(raf){cancelAnimationFrame(raf);raf=0;}particles=[];ctx.clearRect(0,0,innerWidth,innerHeight);resetCake();}
 document.getElementById('openBirthdayRoom').addEventListener('click',openRoom);
 document.getElementById('navBirthdayRoom').addEventListener('click',openRoom);
@@ -157,6 +162,7 @@ for(let i=0;i<2;i++){const dot=document.createElement('i');swipeProgress.appendC
 document.querySelector('.cake-controls').after(swipeHint,swipeProgress);
 let knifeMode=false,swipes=0,pointerStart=null,sliceX=null;
 const sliceLine=document.createElement('div');sliceLine.className='cake-slice-line';cake.appendChild(sliceLine);
+const sliceGap=document.createElement('div');sliceGap.className='cake-cut-gap';cake.appendChild(sliceGap);
 const slicePiece=document.createElement('div');slicePiece.className='cake-slice-piece';slicePiece.setAttribute('aria-hidden','true');cake.appendChild(slicePiece);
 function finishCakeCut(){
   cake.classList.add('cake-cut');
@@ -170,7 +176,7 @@ cut.addEventListener('click',()=>{
   if(!blow.disabled || cut.disabled)return;
   knifeMode=true;swipes=0;pointerStart=null;sliceX=null;
   slicePiece.classList.remove('leaving');slicePiece.style.opacity='0';
-  cake.classList.remove('cake-cut');sliceLine.classList.remove('visible');
+  cake.classList.remove('cake-cut');sliceLine.classList.remove('visible');sliceGap.style.opacity='0';
   knife.classList.add('show');cakeScene.classList.add('knife-ready');
   cut.disabled=true;cut.textContent='Knife ready';
   swipeHint.textContent='Swipe down across the cake. Repeat in exactly the same place.';
@@ -208,7 +214,7 @@ cakeScene.addEventListener('pointerup',e=>{
     {transform:'translate(-50%,135px) rotate(-18deg)'},
     {transform:'translate(-50%,0) rotate(-28deg)'}
   ],{duration:480,easing:'ease-out'});
-  sliceLine.style.left=(localX/cakeRect.width*100)+'%';
+  sliceLine.style.left='70%';
   sliceLine.classList.add('visible');
   if(swipes===1){
     swipeHint.textContent='First cut made. Repeat the swipe in the same place!';
