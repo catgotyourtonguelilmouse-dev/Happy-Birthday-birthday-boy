@@ -91,6 +91,30 @@ footer{padding:35px 0 45px;border-top:1px solid #ffffff14;text-align:center;colo
 .birthday-room.cake-uncovered .cake-reveal{visibility:visible}
 @media(prefers-reduced-motion:reduce){.balloon-layer .balloon{animation:none!important;opacity:0!important}.birthday-room.shutter-show .cake-reveal{visibility:visible}}
 
+
+/* V4: persistent full-screen balloon shutter and reliable mobile cake gestures */
+.birthday-room{isolation:isolate}
+#fireworksCanvas{z-index:2}
+.birthday-room .balloon-layer{z-index:5;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.birthday-room .balloon-layer .balloon{position:absolute;display:block;bottom:auto;opacity:0;animation:none;will-change:transform,opacity;box-shadow:inset -9px -12px 18px #00000016, inset 8px 8px 13px #ffffff35,0 7px 18px #00000024}
+.birthday-room .balloon-layer.curtain-active .balloon{animation:balloonShutterIn 1.05s cubic-bezier(.16,.75,.25,1) both}
+.birthday-room .balloon-layer.curtain-lift .balloon{animation:balloonShutterLift 2.65s cubic-bezier(.55,.02,.75,.35) both}
+@keyframes balloonShutterIn{0%{opacity:0;transform:translate3d(0,115vh,0) scale(.72)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes balloonShutterLift{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate3d(0,-130vh,0) scale(.9)}}
+.birthday-room.shutter-show .room-intro,.birthday-room.shutter-show .cake-reveal{visibility:hidden}
+.birthday-room.cake-uncovered .cake-reveal{visibility:visible}
+.cake-scene.knife-ready{touch-action:none!important;user-select:none;-webkit-user-select:none;cursor:ns-resize}
+.cake-scene.knife-ready *{touch-action:none!important}
+.cake-knife{z-index:20;pointer-events:none}
+.knife-handle{box-shadow:inset 2px 0 3px #ffffff70,0 4px 8px #0005}
+.knife-blade{filter:drop-shadow(0 3px 3px #0006)}
+.cake-slice-line.visible{z-index:14}
+.swipe-hint{font-weight:600;letter-spacing:.01em}
+@media(prefers-reduced-motion:reduce){
+ .birthday-room .balloon-layer .balloon{animation:none!important;opacity:1!important;transform:none!important}
+ .birthday-room.shutter-show .cake-reveal{visibility:visible}
+}
+
 </style>
 </head>
 <body>

@@ -37,36 +37,45 @@ resize();addEventListener('resize',resize);
 function burst(x,y){const colors=['#ffd99b','#ff9fc8','#bca7ff','#a5eedc','#fff2de'];for(let i=0;i<64;i++){const a=Math.PI*2*i/64,s=1.2+Math.random()*3.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color:colors[i%colors.length],size:1.5+Math.random()*2});}}
 function draw(now){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life-=.012;ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;if(now<endAt||particles.length)raf=requestAnimationFrame(draw);else{ctx.clearRect(0,0,innerWidth,innerHeight);raf=0;}}
 function fireworks(intense=false){
-  endAt=performance.now()+(intense?3900:3600);
-  const count=intense?34:8,spacing=intense?105:380;
-  for(let i=0;i<count;i++)setTimeout(()=>{
-    const x=intense?innerWidth*(.04+Math.random()*.92):innerWidth*(.1+Math.random()*.8);
-    const y=intense?innerHeight*(.04+Math.random()*.82):innerHeight*(.12+Math.random()*.48);
-    burst(x,y);
-    if(intense){burst(Math.min(innerWidth-10,Math.max(10,x+(Math.random()-.5)*100)),Math.min(innerHeight-10,Math.max(10,y+(Math.random()-.5)*85)));}
-  },i*spacing);
+  endAt=performance.now()+(intense?4300:3600);
+  const count=intense?42:8,spacing=intense?100:380;
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const x=innerWidth*(intense?.035+Math.random()*.93:.1+Math.random()*.8);
+      const y=innerHeight*(intense?.035+Math.random()*.88:.12+Math.random()*.48);
+      burst(x,y);
+      if(intense){
+        burst(Math.min(innerWidth-8,Math.max(8,x+(Math.random()-.5)*130)),
+              Math.min(innerHeight-8,Math.max(8,y+(Math.random()-.5)*110)));
+      }
+    },i*spacing);
+  }
   if(!raf)raf=requestAnimationFrame(draw);
 }
 function balloons(){
   const layer=document.getElementById('balloonLayer');
-  layer.innerHTML='';layer.className='balloon-layer';
+  layer.innerHTML='';
+  layer.className='balloon-layer';
   const colors=['#ff9fc8','#bca7ff','#ffd99b','#a5eedc','#f5d9ff','#ffc5a8','#c6b5ff'];
-  // A close-packed grid makes the balloons read as one full-screen shutter.
-  const columns=13,rows=11;
-  const cellW=100/columns,cellH=100/rows;
+  const columns=12,rows=10,cellW=100/columns,cellH=100/rows;
   for(let row=0;row<rows;row++){
     for(let col=0;col<columns;col++){
-      const b=document.createElement('i');b.className='balloon';
-      const width=cellW*(1.12+Math.random()*.18);
-      const height=cellH*(1.16+Math.random()*.18);
-      b.style.width=width+'vw';b.style.height=height+'vh';
-      b.style.left=(col*cellW-cellW*.06+(Math.random()*2-1)*1.2)+'%';
-      b.style.top=(row*cellH-cellH*.05+(Math.random()*2-1)*.7)+'%';
-      b.style.background=colors[(row*3+col+Math.floor(Math.random()*colors.length))%colors.length];
-      b.style.animationDelay=(row*.045+col*.008+Math.random()*.12)+'s';
+      const b=document.createElement('i');
+      b.className='balloon';
+      const width=cellW*1.24;
+      const height=cellH*1.22;
+      b.style.width=width+'vw';
+      b.style.height=height+'vh';
+      b.style.left=(col*cellW-cellW*.12)+'%';
+      b.style.top=(row*cellH-cellH*.10)+'%';
+      b.style.background=colors[(row*3+col)%colors.length];
+      b.style.animationDelay=(row*.035+col*.006)+'s';
       layer.appendChild(b);
     }
   }
+  // Force style calculation before adding the animation class so every balloon
+  // starts its shutter entrance, including on mobile Safari/Chrome.
+  void layer.offsetWidth;
   layer.classList.add('curtain-active');
 }
 function clearTimers(){timers.forEach(clearTimeout);timers=[];}
@@ -81,26 +90,26 @@ function openRoom(e){
   reveal.classList.remove('show');
   reveal.setAttribute('aria-hidden','true');
   const layer=document.getElementById('balloonLayer');
-  layer.className='balloon-layer';layer.innerHTML='';
-  // Phase 1: a continuous, page-filling fireworks celebration.
+  layer.className='balloon-layer';
+  layer.innerHTML='';
   fireworks(true);
-  // Phase 2: the balloons rise into a dense shutter over the entire screen.
+  // Fireworks fill the whole screen first.
   timers.push(setTimeout(()=>{
     balloons();
-    room.classList.add('shutter-show');
-  },3900));
-  // Phase 3: once the balloon curtain has covered the page, it lifts to the top.
+  },4300));
+  // Keep the complete balloon curtain on screen briefly, then lift it upward.
   timers.push(setTimeout(()=>{
     layer.classList.remove('curtain-active');
+    void layer.offsetWidth;
     layer.classList.add('curtain-lift');
-  },6500));
-  // Phase 4: the cake is revealed only after the shutter has cleared.
+  },6100));
+  // Reveal the cake only after the balloon curtain has travelled off-screen.
   timers.push(setTimeout(()=>{
     room.classList.remove('shutter-show');
     room.classList.add('cake-uncovered');
     reveal.classList.add('show');
     reveal.setAttribute('aria-hidden','false');
-  },8850));
+  },9000));
 }
 function resetCake(){document.querySelectorAll('#birthdayRoom .flame').forEach(f=>f.classList.remove('off'));blow.disabled=false;cut.disabled=true;cut.textContent='Cut the cake';cake.classList.remove('cake-cut');knife.classList.remove('show');cakeScene.classList.remove('knife-ready');knifeMode=false;swipes=0;pointerStart=null;swipeHint.textContent='Swipe down across the cake twice to cut it.';[...swipeProgress.children].forEach(dot=>dot.classList.remove('done'));sliceLine.classList.remove('visible');note.textContent='Close your eyes. Think of something good.';wish.textContent='May this year be your best plot twist yet.';}
 function closeRoom(){clearTimers();room.classList.remove('active','shutter-show','cake-uncovered');room.setAttribute('aria-hidden','true');document.body.style.overflow='';const layer=document.getElementById('balloonLayer');layer.className='balloon-layer';layer.innerHTML='';if(raf){cancelAnimationFrame(raf);raf=0;}particles=[];ctx.clearRect(0,0,innerWidth,innerHeight);resetCake();}
@@ -135,21 +144,32 @@ cut.addEventListener('click',()=>{
 cakeScene.addEventListener('pointerdown',e=>{
   if(!knifeMode || e.target.closest('button'))return;
   pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId};
-  try{cakeScene.setPointerCapture(e.pointerId);}catch(_){}
+  if(cakeScene.setPointerCapture){try{cakeScene.setPointerCapture(e.pointerId);}catch(_){}}
 });
 cakeScene.addEventListener('pointerup',e=>{
   if(!knifeMode || !pointerStart || pointerStart.id!==e.pointerId)return;
   const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;
   pointerStart=null;
-  if(dy>45 && Math.abs(dy)>Math.abs(dx)*1.15){
+  if(dy>38 && dy<innerHeight*.72 && Math.abs(dy)>Math.abs(dx)*.9){
     swipes++;
     const dot=swipeProgress.children[swipes-1];if(dot)dot.classList.add('done');
-    knife.animate([{transform:'translate(-50%,0) rotate(-28deg)'},{transform:'translate(-50%,125px) rotate(-18deg)'},{transform:'translate(-50%,0) rotate(-28deg)'}],{duration:430,easing:'ease-out'});
+    knife.animate([
+      {transform:'translate(-50%,0) rotate(-28deg)'},
+      {transform:'translate(-50%,135px) rotate(-18deg)'},
+      {transform:'translate(-50%,0) rotate(-28deg)'}
+    ],{duration:480,easing:'ease-out'});
     sliceLine.classList.add('visible');
-    if(swipes===1){swipeHint.textContent='One more swipe down!';}
-    if(swipes>=2){swipeHint.textContent='And… slice!';setTimeout(finishCakeCut,350);}
+    if(swipes===1){
+      swipeHint.textContent='First cut done — one more swipe!';
+      sliceLine.style.transform='rotate(18deg) translateX(-9px) scaleY(1)';
+    }
+    if(swipes>=2){
+      swipeHint.textContent='Second cut — the cake is sliced!';
+      sliceLine.style.transform='rotate(18deg) translateX(9px) scaleY(1)';
+      setTimeout(finishCakeCut,520);
+    }
   }else{
-    swipeHint.textContent='Swipe straight down across the cake.';
+    swipeHint.textContent='Start on the cake and swipe straight down.';
   }
 });
 cakeScene.addEventListener('pointercancel',()=>{pointerStart=null;});
